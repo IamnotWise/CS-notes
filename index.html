@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is FBLA? | Interactive Guided Notes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- jsPDF & jsPDF-AutoTable for clean PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        fbla: {
+                            navy: '#002D72',
+                            navyDark: '#001E4D',
+                            navyLight: '#EBF1FA',
+                            gold: '#F2A900',
+                            goldLight: '#FEF6E0',
+                            goldDark: '#C98A00'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom print fallback styles in case jsPDF fails offline */
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            #print-fallback-area { display: block !important; }
+        }
+        /* Smooth step transitions */
+        .step-panel {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-fbla-gold selection:text-fbla-navy">
+
+    <!-- Top Navigation & Header -->
+    <header class="bg-fbla-navy text-white shadow-md sticky top-0 z-30 no-print">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-fbla-gold text-fbla-navy flex items-center justify-center font-extrabold text-lg shadow-inner shrink-0">
+                        FBLA
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-fbla-gold block">Career &amp; Technology Education</span>
+                        <h1 class="text-lg sm:text-xl font-bold leading-tight">What is FBLA? Interactive Guided Notes</h1>
+                    </div>
+                </div>
+
+                <!-- Auto-save status & Reset Button -->
+                <div class="flex items-center gap-3 self-end sm:self-center">
+                    <div id="save-indicator" class="flex items-center gap-1.5 text-xs bg-fbla-navyDark/80 border border-white/15 px-3 py-1.5 rounded-full text-emerald-300 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="save-text">Auto-Saved Locally</span>
+                    </div>
+                    <button type="button" onclick="openResetModal()" class="text-xs font-semibold bg-white/10 hover:bg-red-600/90 text-white px-3 py-1.5 rounded-lg transition-colors border border-white/15">
+                        Reset Form
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5-Step Progress Bar -->
+            <div class="mt-4 pt-3 border-t border-white/15">
+                <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                    <span id="step-label" class="text-fbla-gold">Step 1 of 5: Student Info &amp; Video</span>
+                    <span id="percent-label" class="text-slate-300">20% Complete</span>
+                </div>
+                <div class="w-full bg-fbla-navyDark rounded-full h-2.5 overflow-hidden">
+                    <div id="progress-bar-fill" class="bg-fbla-gold h-2.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <!-- Clickable Step Pills -->
+                <div class="grid grid-cols-5 gap-1.5 mt-3">
+                    <button type="button" onclick="goToStep(1)" id="nav-pill-1" class="step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-fbla-gold text-fbla-navy font-bold">
+                        1. Info &amp; Video
+                    </button>
+                    <button type="button" onclick="goToStep(2)" id="nav-pill-2" class="step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-white/10 text-slate-200 hover:bg-white/20">
+                        2. Key Vocab
+                    </button>
+                    <button type="button" onclick="goToStep(3)" id="nav-pill-3" class="step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-white/10 text-slate-200 hover:bg-white/20">
+                        3. FBLA Research
+                    </button>
+                    <button type="button" onclick="goToStep(4)" id="nav-pill-4" class="step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-white/10 text-slate-200 hover:bg-white/20">
+                        4. Business Hero
+                    </button>
+                    <button type="button" onclick="goToStep(5)" id="nav-pill-5" class="step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-white/10 text-slate-200 hover:bg-white/20">
+                        5. Reflect &amp; PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Interactive Workspace -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 no-print">
+
+        <!-- Goal Banner -->
+        <div class="bg-white border-l-4 border-fbla-gold rounded-xl p-4 shadow-sm mb-6 flex items-start gap-3">
+            <div class="bg-fbla-goldLight text-fbla-navy p-2 rounded-lg shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+                <h2 class="text-sm font-bold text-fbla-navy uppercase tracking-wide">Today's Goal</h2>
+                <p class="text-sm text-slate-600 mt-0.5">Understand what Future Business Leaders of America (FBLA) is, research how it operates, and connect its principles to a real-world business leader and your own future career.</p>
+            </div>
+        </div>
+
+        <!-- ==================== STEP 1: STUDENT INFO & VIDEO ==================== -->
+        <section id="step-1" class="step-panel space-y-6">
+            <!-- Opening Video Callout -->
+            <div class="bg-fbla-navyLight border-2 border-fbla-navy/20 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-fbla-navy text-fbla-gold flex items-center justify-center shrink-0 shadow">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
+                    </div>
+                    <div class="flex-1">
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider bg-fbla-gold text-fbla-navy px-2.5 py-0.5 rounded-full mb-1">First Step • Watch Together</span>
+                        <h3 class="text-lg font-bold text-fbla-navy">Watch the Opening FBLA Introduction Video</h3>
+                        <p class="text-sm text-slate-700 mt-1">Before moving to Step 2, pay close attention to the class opening FBLA video and presentation slides. Listen for key terms like <strong>Creed</strong>, <strong>Code of Ethics</strong>, <strong>Dress Code</strong>, and <strong>Occupation</strong>.</p>
+                    </div>
+                </div>
+                <div class="mt-4 pt-4 border-t border-fbla-navy/10 flex items-center gap-3">
+                    <input type="checkbox" id="watchedVideoCheck" data-field="watchedVideo" class="w-5 h-5 rounded text-fbla-navy focus:ring-fbla-navy border-slate-300 cursor-pointer">
+                    <label for="watchedVideoCheck" class="text-sm font-semibold text-fbla-navy cursor-pointer select-none">
+                        I have watched the opening FBLA video and am ready to begin!
+                    </label>
+                </div>
+            </div>
+
+            <!-- Student Info Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h3 class="text-lg font-bold text-fbla-navy mb-1">Student Information</h3>
+                <p class="text-sm text-slate-500 mb-5">This information will appear at the top of your exported PDF for Canvas.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-3 md:col-span-1">
+                        <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">Student Name(s) <span class="text-red-500">*</span></label>
+                        <input type="text" id="studentName" data-field="studentName" placeholder="e.g., Jordan Taylor" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="assignmentDate" class="block text-sm font-semibold text-slate-700 mb-1.5">Date</label>
+                        <input type="date" id="assignmentDate" data-field="assignmentDate" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="classPeriod" class="block text-sm font-semibold text-slate-700 mb-1.5">Class Period</label>
+                        <select id="classPeriod" data-field="classPeriod" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base bg-white focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none transition">
+                            <option value="">Select Period...</option>
+                            <option value="Period 1">Period 1</option>
+                            <option value="Period 2">Period 2</option>
+                            <option value="Period 3">Period 3</option>
+                            <option value="Period 4">Period 4</option>
+                            <option value="Period 5">Period 5</option>
+                            <option value="Period 6">Period 6</option>
+                            <option value="Period 7">Period 7</option>
+                            <option value="Period 8">Period 8</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 2: PART 1 - KEY VOCABULARY ==================== -->
+        <section id="step-2" class="step-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-fbla-goldDark">Part 1 of 4</span>
+                        <h3 class="text-xl font-bold text-fbla-navy">Key Vocabulary</h3>
+                        <p class="text-sm text-slate-600 mt-0.5">Fill in the blanks using the presentation slides or your own words based on the hints.</p>
+                    </div>
+                    <button type="button" onclick="checkVocabTerms()" class="self-start sm:self-center inline-flex items-center gap-2 bg-fbla-navyLight hover:bg-fbla-navy text-fbla-navy hover:text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors border border-fbla-navy/20">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Check Key Terms
+                    </button>
+                </div>
+
+                <!-- Feedback Banner for Vocab Self-Check -->
+                <div id="vocab-feedback" class="hidden mt-4 p-4 rounded-xl text-sm font-medium"></div>
+
+                <div class="mt-6 space-y-6">
+                    <!-- Term 1: Creed -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-fbla-navy text-base">1. Creed</span>
+                            <button type="button" onclick="toggleHint('hint-creed')" class="text-xs font-semibold text-fbla-navy underline hover:text-fbla-goldDark">Need a hint?</button>
+                        </div>
+                        <p id="hint-creed" class="hidden text-xs bg-fbla-goldLight text-slate-800 p-2.5 rounded-lg mb-3 border border-fbla-gold/40">
+                            <strong>Slide Hint:</strong> A <em>guiding</em> statement or set of <em>beliefs / principles</em> people follow.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <span>"A</span>
+                            <input type="text" id="vocabCreed1" data-field="vocabCreed1" placeholder="guiding" class="w-36 sm:w-44 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>statement or set of</span>
+                            <input type="text" id="vocabCreed2" data-field="vocabCreed2" placeholder="beliefs / principles" class="w-44 sm:w-52 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>people follow."</span>
+                        </div>
+                    </div>
+
+                    <!-- Term 2: Code of Ethics -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-fbla-navy text-base">2. Code of Ethics</span>
+                            <button type="button" onclick="toggleHint('hint-ethics')" class="text-xs font-semibold text-fbla-navy underline hover:text-fbla-goldDark">Need a hint?</button>
+                        </div>
+                        <p id="hint-ethics" class="hidden text-xs bg-fbla-goldLight text-slate-800 p-2.5 rounded-lg mb-3 border border-fbla-gold/40">
+                            <strong>Slide Hint:</strong> A set of <em>rules / principles</em> that guide how people should <em>behave / act</em> in a particular profession or situation.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <span>"A set of</span>
+                            <input type="text" id="vocabEthics1" data-field="vocabEthics1" placeholder="rules / principles" class="w-40 sm:w-48 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>that guide how people should</span>
+                            <input type="text" id="vocabEthics2" data-field="vocabEthics2" placeholder="behave / act" class="w-36 sm:w-44 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>in a particular profession or situation."</span>
+                        </div>
+                    </div>
+
+                    <!-- Term 3: Dress Code -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-fbla-navy text-base">3. Dress Code</span>
+                            <button type="button" onclick="toggleHint('hint-dress')" class="text-xs font-semibold text-fbla-navy underline hover:text-fbla-goldDark">Need a hint?</button>
+                        </div>
+                        <p id="hint-dress" class="hidden text-xs bg-fbla-goldLight text-slate-800 p-2.5 rounded-lg mb-3 border border-fbla-gold/40">
+                            <strong>Slide Hint:</strong> A set of rules about what <em>clothing / attire</em> is acceptable to wear in a certain <em>place / event</em> or situation.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <span>"A set of rules about what</span>
+                            <input type="text" id="vocabDress1" data-field="vocabDress1" placeholder="clothing / attire" class="w-40 sm:w-48 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>is acceptable to wear in a certain</span>
+                            <input type="text" id="vocabDress2" data-field="vocabDress2" placeholder="place / event" class="w-36 sm:w-44 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>or situation."</span>
+                        </div>
+                    </div>
+
+                    <!-- Term 4: Occupation -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-fbla-navy text-base">4. Occupation</span>
+                            <button type="button" onclick="toggleHint('hint-occ')" class="text-xs font-semibold text-fbla-navy underline hover:text-fbla-goldDark">Need a hint?</button>
+                        </div>
+                        <p id="hint-occ" class="hidden text-xs bg-fbla-goldLight text-slate-800 p-2.5 rounded-lg mb-3 border border-fbla-gold/40">
+                            <strong>Slide Hint:</strong> The <em>job / work / career</em> someone does to earn money or contribute to society.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <span>"The</span>
+                            <input type="text" id="vocabOcc1" data-field="vocabOcc1" placeholder="job / work / career" class="w-44 sm:w-52 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-fbla-navy focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                            <span>someone does to earn money or contribute to society."</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 3: PART 2 - FBLA RESEARCH ==================== -->
+        <section id="step-3" class="step-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="pb-4 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-fbla-goldDark">Part 2 of 4</span>
+                    <h3 class="text-xl font-bold text-fbla-navy">FBLA Research</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">Use the research guides below and official FBLA resources (<a href="https://www.fbla.org" target="_blank" rel="noopener noreferrer" class="text-fbla-navy font-semibold underline hover:text-fbla-goldDark">fbla.org</a>) to complete each question.</p>
+                </div>
+
+                <div class="mt-6 space-y-8">
+                    <!-- 1. Acronym -->
+                    <div>
+                        <label class="block text-base font-bold text-fbla-navy mb-2">1. What does FBLA stand for?</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-fbla-navy text-fbla-gold font-extrabold flex items-center justify-center shrink-0">F</span>
+                                <input type="text" id="acronymF" data-field="acronymF" placeholder="Future" class="w-full bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-medium focus:border-fbla-navy outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-fbla-navy text-fbla-gold font-extrabold flex items-center justify-center shrink-0">B</span>
+                                <input type="text" id="acronymB" data-field="acronymB" placeholder="Business" class="w-full bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-medium focus:border-fbla-navy outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-fbla-navy text-fbla-gold font-extrabold flex items-center justify-center shrink-0">L</span>
+                                <input type="text" id="acronymL" data-field="acronymL" placeholder="Leaders of" class="w-full bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-medium focus:border-fbla-navy outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-fbla-navy text-fbla-gold font-extrabold flex items-center justify-center shrink-0">A</span>
+                                <input type="text" id="acronymA" data-field="acronymA" placeholder="America" class="w-full bg-white rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-medium focus:border-fbla-navy outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. History -->
+                    <div>
+                        <label for="fblaHistory" class="block text-base font-bold text-fbla-navy mb-1.5">2. History: How and when did FBLA begin?</label>
+                        <div class="bg-fbla-navyLight/70 border border-fbla-navy/15 rounded-xl p-3 mb-2.5 text-xs text-slate-700 flex items-start gap-2.5">
+                            <span class="font-bold text-fbla-navy uppercase shrink-0">What to Research:</span>
+                            <span>Search <em>"FBLA history Hamden Forkner"</em> or visit <a href="https://www.fbla.org/about/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-fbla-navy">fbla.org/about</a>. Include: (1) the year it was conceptualized/founded (1937 / first chapter in 1942), (2) who started it (Hamden L. Forkner), and (3) where (Columbia University, NY &amp; Johnson City, TN).</span>
+                        </div>
+                        <textarea id="fblaHistory" data-field="fblaHistory" rows="3" placeholder="Write 2–3 sentences explaining who founded FBLA, when it started, and where the first chapter was formed..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                    </div>
+
+                    <!-- 3. Mission / Purpose -->
+                    <div>
+                        <label for="fblaMission" class="block text-base font-bold text-fbla-navy mb-1.5">3. Mission / Purpose: What is the main goal of FBLA?</label>
+                        <div class="bg-fbla-navyLight/70 border border-fbla-navy/15 rounded-xl p-3 mb-2.5 text-xs text-slate-700 flex items-start gap-2.5">
+                            <span class="font-bold text-fbla-navy uppercase shrink-0">What to Research:</span>
+                            <span>Look up the official <strong>FBLA Mission Statement</strong> on <a href="https://www.fbla.org/about/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-fbla-navy">fbla.org/about</a>. Notice how FBLA brings <em>business and education together</em> through leadership and career development programs.</span>
+                        </div>
+                        <textarea id="fblaMission" data-field="fblaMission" rows="3" placeholder="Summarize FBLA's mission or main goal in your own words..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                    </div>
+
+                    <!-- 4. Official Dress Code -->
+                    <div>
+                        <label class="block text-base font-bold text-fbla-navy mb-1.5">4. Official Dress Code</label>
+                        <div class="bg-fbla-navyLight/70 border border-fbla-navy/15 rounded-xl p-3 mb-3 text-xs text-slate-700 flex items-start gap-2.5">
+                            <span class="font-bold text-fbla-navy uppercase shrink-0">What to Research:</span>
+                            <span>Search <em>"FBLA official dress code"</em>. FBLA conferences require <strong>business professional attire</strong> (e.g., blazers, dress shirts/blouses, slacks/skirts, dress shoes) and prohibit casual wear (e.g., jeans, sneakers, t-shirts, hoodies, hats).</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Allowed -->
+                            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+                                <h4 class="text-sm font-bold text-emerald-900 mb-3 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    Allowed / Required Attire (List 3)
+                                </h4>
+                                <div class="space-y-2.5">
+                                    <input type="text" id="dressAllowed1" data-field="dressAllowed1" placeholder="1. e.g., Business suit or blazer" class="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 outline-none">
+                                    <input type="text" id="dressAllowed2" data-field="dressAllowed2" placeholder="2. e.g., Collared dress shirt / blouse" class="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 outline-none">
+                                    <input type="text" id="dressAllowed3" data-field="dressAllowed3" placeholder="3. e.g., Dress slacks or knee-length skirt" class="w-full rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Not Allowed -->
+                            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+                                <h4 class="text-sm font-bold text-rose-900 mb-3 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                    Not Allowed Attire (List 2)
+                                </h4>
+                                <div class="space-y-2.5">
+                                    <input type="text" id="dressNotAllowed1" data-field="dressNotAllowed1" placeholder="1. e.g., Jeans or denim" class="w-full rounded-lg border border-rose-300 bg-white px-3 py-2 text-sm focus:border-rose-600 outline-none">
+                                    <input type="text" id="dressNotAllowed2" data-field="dressNotAllowed2" placeholder="2. e.g., Sneakers, flip-flops, or hoodies" class="w-full rounded-lg border border-rose-300 bg-white px-3 py-2 text-sm focus:border-rose-600 outline-none">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. FBLA Creed & Code of Ethics Table -->
+                    <div>
+                        <label class="block text-base font-bold text-fbla-navy mb-1.5">5. FBLA Creed &amp; Code of Ethics</label>
+                        <div class="bg-fbla-navyLight/70 border border-fbla-navy/15 rounded-xl p-3 mb-3 text-xs text-slate-700 flex items-start gap-2.5">
+                            <span class="font-bold text-fbla-navy uppercase shrink-0">What to Research:</span>
+                            <span>Search <em>"FBLA Creed and Code of Ethics"</em> (e.g., believing in education, free enterprise, honesty, integrity, and preparing for useful citizenship). Pick <strong>3 bullet points</strong> that matter most to you and explain why in plain English.</span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-fbla-navy text-white text-xs uppercase tracking-wider">
+                                        <th class="p-3 w-12 text-center">#</th>
+                                        <th class="p-3 w-1/2">Creed or Code of Ethics Bullet Point</th>
+                                        <th class="p-3 w-1/2">Why It Matters to Me (In Plain English)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 bg-white text-sm">
+                                    <tr>
+                                        <td class="p-3 font-bold text-fbla-navy text-center bg-slate-50">1</td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedBullet1" data-field="creedBullet1" rows="2" placeholder="Paste or summarize a Creed/Ethics bullet point..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedWhy1" data-field="creedWhy1" rows="2" placeholder="Explain in your own words why this matters..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold text-fbla-navy text-center bg-slate-50">2</td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedBullet2" data-field="creedBullet2" rows="2" placeholder="Paste or summarize a Creed/Ethics bullet point..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedWhy2" data-field="creedWhy2" rows="2" placeholder="Explain in your own words why this matters..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-3 font-bold text-fbla-navy text-center bg-slate-50">3</td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedBullet3" data-field="creedBullet3" rows="2" placeholder="Paste or summarize a Creed/Ethics bullet point..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                        <td class="p-2.5">
+                                            <textarea id="creedWhy3" data-field="creedWhy3" rows="2" placeholder="Explain in your own words why this matters..." class="w-full rounded-lg border border-slate-300 p-2 text-sm focus:border-fbla-navy outline-none"></textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 4: PART 3 - MY BUSINESS HERO ==================== -->
+        <section id="step-4" class="step-panel hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="pb-4 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-fbla-goldDark">Part 3 of 4</span>
+                    <h3 class="text-xl font-bold text-fbla-navy">My Business Hero</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">Pick an entrepreneur, CEO, creator, or local business owner you respect and research their story.</p>
+                </div>
+
+                <div class="mt-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="heroName" class="block text-sm font-bold text-fbla-navy mb-1.5">Name of Business Hero</label>
+                            <input type="text" id="heroName" data-field="heroName" placeholder="e.g., Whitney Wolfe Herd, MrBeast, or a local owner" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                        </div>
+                        <div>
+                            <label for="heroBusiness" class="block text-sm font-bold text-fbla-navy mb-1.5">Name of Business / Brand</label>
+                            <input type="text" id="heroBusiness" data-field="heroBusiness" placeholder="e.g., Bumble, Feastables, or local shop name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="heroProduct" class="block text-sm font-bold text-fbla-navy mb-1.5">What do they sell or do? <span class="font-normal text-slate-500">(Explain their product or service)</span></label>
+                        <textarea id="heroProduct" data-field="heroProduct" rows="2" placeholder="Describe the main products, content, or services their business provides to customers..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="heroBio" class="block text-sm font-bold text-fbla-navy mb-1.5">Quick Biography <span class="font-normal text-slate-500">(Where are they from? How did they get started? 2–3 sentences)</span></label>
+                        <textarea id="heroBio" data-field="heroBio" rows="3" placeholder="Write 2–3 complete sentences about their background and how they launched their business..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="heroConnection" class="block text-sm font-bold text-fbla-navy mb-1.5">The FBLA Connection <span class="font-normal text-slate-500">(Which part of FBLA's mission, creed, or code of ethics does this person show in their work? Give a specific example)</span></label>
+                        <textarea id="heroConnection" data-field="heroConnection" rows="3" placeholder="Connect your business hero to an FBLA value like leadership, honesty, community service, or innovation..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 5: PART 4 - SELF-REFLECTION & PDF ==================== -->
+        <section id="step-5" class="step-panel hidden space-y-6">
+            <!-- Reflection Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="pb-4 border-b border-slate-100">
+                    <span class="text-xs font-bold uppercase tracking-wider text-fbla-goldDark">Part 4 of 4</span>
+                    <h3 class="text-xl font-bold text-fbla-navy">Self-Reflection</h3>
+                    <p class="text-sm text-slate-600 mt-0.5">How could joining FBLA help you with your future job or career goals? Answer in 2–3 complete sentences.</p>
+                </div>
+
+                <div class="mt-5">
+                    <!-- Sentence Starter Helper -->
+                    <div class="bg-fbla-goldLight border border-fbla-gold/50 rounded-xl p-4 mb-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <p class="text-xs sm:text-sm text-slate-800">
+                                <strong>Sentence Starter:</strong> <em>"In the future, I am interested in an occupation in [field]. Joining FBLA could help me reach this goal because..."</em>
+                            </p>
+                            <button type="button" onclick="insertSentenceStarter()" class="shrink-0 bg-fbla-navy hover:bg-fbla-navyDark text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+                                Insert Starter
+                            </button>
+                        </div>
+                    </div>
+
+                    <textarea id="selfReflection" data-field="selfReflection" rows="4" placeholder="In the future, I am interested in an occupation in... Joining FBLA could help me reach this goal because..." class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:border-fbla-navy focus:ring-2 focus:ring-fbla-navy/20 outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Live Review & PDF Export Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-fbla-navy/20">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-fbla-navy">Ready to Submit to Canvas?</h3>
+                        <p class="text-sm text-slate-600">Review your completion status below, then download your formatted PDF to upload to Canvas.</p>
+                    </div>
+                    <button type="button" onclick="generatePDF()" class="inline-flex items-center justify-center gap-2.5 bg-fbla-gold hover:bg-fbla-goldDark text-fbla-navy font-extrabold text-base px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Download PDF for Canvas
+                    </button>
+                </div>
+
+                <!-- Validation Summary Container -->
+                <div id="validation-summary" class="mt-4"></div>
+
+                <!-- Live Preview Accordion / Summary Box -->
+                <div class="mt-5 bg-slate-50 rounded-xl border border-slate-200 p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Answer Preview</h4>
+                        <span id="preview-filename" class="text-xs font-mono bg-white px-2.5 py-1 rounded border border-slate-200 text-fbla-navy">Student_What_is_FBLA_Notes.pdf</span>
+                    </div>
+                    <div id="live-preview-content" class="space-y-3 text-xs sm:text-sm text-slate-700 max-h-72 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Back / Next Navigation Bar -->
+        <div class="mt-8 flex items-center justify-between pt-4 border-t border-slate-200">
+            <button type="button" id="btn-prev" onclick="changeStep(-1)" class="inline-flex items-center gap-2 bg-white hover:bg-slate-100 text-slate-700 font-semibold px-5 py-3 rounded-xl border border-slate-300 shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Back
+            </button>
+
+            <span class="text-xs font-medium text-slate-400 hidden sm:inline">Your progress is automatically saved in this browser.</span>
+
+            <button type="button" id="btn-next" onclick="changeStep(1)" class="inline-flex items-center gap-2 bg-fbla-navy hover:bg-fbla-navyDark text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition">
+                Next Step
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm() used) -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+            <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Reset All Guided Notes?</h3>
+            <p class="text-sm text-slate-600 mt-1">This will erase all your typed answers and clear your local save. Make sure you have already downloaded your PDF if you need it.</p>
+            <div class="mt-6 flex items-center justify-end gap-3">
+                <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+                    Cancel
+                </button>
+                <button type="button" onclick="confirmResetForm()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-700 transition">
+                    Yes, Clear Everything
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast / Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden bg-fbla-navy text-white px-5 py-3.5 rounded-xl shadow-lg border border-white/15 flex items-center gap-3 text-sm font-medium no-print">
+        <span id="toast-icon" class="text-fbla-gold font-bold">✓</span>
+        <span id="toast-message">PDF downloaded!</span>
+    </div>
+
+    <!-- Hidden Print Fallback Container (Used only if jsPDF fails offline) -->
+    <div id="print-fallback-area" class="hidden p-8 text-black bg-white"></div>
+
+    <script>
+        // =========================================================================
+        // STATE & CONFIGURATION
+        // =========================================================================
+        const STORAGE_KEY = 'fbla_guided_notes_v1';
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        const stepTitles = {
+            1: 'Step 1 of 5: Student Info & Video',
+            2: 'Step 2 of 5: Key Vocabulary',
+            3: 'Step 3 of 5: FBLA Research',
+            4: 'Step 4 of 5: My Business Hero',
+            5: 'Step 5 of 5: Self-Reflection & PDF Export'
+        };
+
+        // =========================================================================
+        // INITIALIZATION & LOCAL STORAGE AUTO-SAVE
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            setDefaultDateIfEmpty();
+            attachInputListeners();
+            updateStepUI();
+        });
+
+        function setDefaultDateIfEmpty() {
+            const dateInput = document.getElementById('assignmentDate');
+            if (!dateInput.value) {
+                const today = new Date();
+                const yyyy = today.getFullYear();
+                const mm = String(today.getMonth() + 1).padStart(2, '0');
+                const dd = String(today.getDate()).padStart(2, '0');
+                dateInput.value = `${yyyy}-${mm}-${dd}`;
+                saveData();
+            }
+        }
+
+        function attachInputListeners() {
+            const fields = document.querySelectorAll('[data-field]');
+            fields.forEach(el => {
+                const eventType = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
+                el.addEventListener(eventType, () => {
+                    saveData();
+                    if (currentStep === 5) {
+                        renderStep5Review();
+                    }
+                });
+            });
+        }
+
+        function getFormData() {
+            const data = {};
+            document.querySelectorAll('[data-field]').forEach(el => {
+                const key = el.getAttribute('data-field');
+                data[key] = el.type === 'checkbox' ? el.checked : el.value.trim();
+            });
+            return data;
+        }
+
+        function saveData() {
+            try {
+                const rawData = {};
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    rawData[key] = el.type === 'checkbox' ? el.checked : el.value;
+                });
+                rawData._currentStep = currentStep;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(rawData));
+
+                const saveText = document.getElementById('save-text');
+                saveText.textContent = 'Saving...';
+                clearTimeout(window._saveTimer);
+                window._saveTimer = setTimeout(() => {
+                    saveText.textContent = 'Auto-Saved Locally';
+                }, 400);
+            } catch (e) {
+                console.warn('LocalStorage save failed:', e);
+            }
+        }
+
+        function loadSavedData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) return;
+                const parsed = JSON.parse(saved);
+                document.querySelectorAll('[data-field]').forEach(el => {
+                    const key = el.getAttribute('data-field');
+                    if (parsed[key] !== undefined) {
+                        if (el.type === 'checkbox') {
+                            el.checked = Boolean(parsed[key]);
+                        } else {
+                            el.value = parsed[key];
+                        }
+                    }
+                });
+                if (parsed._currentStep && parsed._currentStep >= 1 && parsed._currentStep <= totalSteps) {
+                    currentStep = parsed._currentStep;
+                }
+            } catch (e) {
+                console.warn('LocalStorage load failed:', e);
+            }
+        }
+
+        // =========================================================================
+        // STEP NAVIGATION
+        // =========================================================================
+        function changeStep(delta) {
+            const next = currentStep + delta;
+            if (next >= 1 && next <= totalSteps) {
+                goToStep(next);
+            }
+        }
+
+        function goToStep(stepNumber) {
+            currentStep = stepNumber;
+            saveData();
+            updateStepUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateStepUI() {
+            // Show/hide panels
+            for (let i = 1; i <= totalSteps; i++) {
+                const panel = document.getElementById(`step-${i}`);
+                const pill = document.getElementById(`nav-pill-${i}`);
+                if (i === currentStep) {
+                    panel.classList.remove('hidden');
+                    pill.className = 'step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs truncate transition-colors bg-fbla-gold text-fbla-navy font-bold shadow-xs';
+                } else {
+                    panel.classList.add('hidden');
+                    pill.className = 'step-pill text-left p-1.5 rounded-lg text-[11px] sm:text-xs font-medium truncate transition-colors bg-white/10 text-slate-200 hover:bg-white/20';
+                }
+            }
+
+            // Update progress bar & text
+            const pct = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+            document.getElementById('step-label').textContent = stepTitles[currentStep];
+            document.getElementById('percent-label').textContent = `${pct}% Complete`;
+
+            // Update Back/Next buttons
+            document.getElementById('btn-prev').disabled = currentStep === 1;
+            const btnNext = document.getElementById('btn-next');
+            if (currentStep === totalSteps) {
+                btnNext.classList.add('hidden');
+                renderStep5Review();
+            } else {
+                btnNext.classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // INTERACTIVE HELPERS (HINTS, SELF-CHECK, SENTENCE STARTER)
+        // =========================================================================
+        function toggleHint(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+
+        function checkVocabTerms() {
+            const d = getFormData();
+            const checks = [
+                {
+                    label: '1. Creed',
+                    ok: /guid|belief|principl|value|statement/i.test(`${d.vocabCreed1} ${d.vocabCreed2}`) && d.vocabCreed1.length > 1 && d.vocabCreed2.length > 1
+                },
+                {
+                    label: '2. Code of Ethics',
+                    ok: /rule|principl|moral|standard/i.test(d.vocabEthics1) && /behav|act|conduct|work/i.test(d.vocabEthics2)
+                },
+                {
+                    label: '3. Dress Code',
+                    ok: /cloth|attire|apparel|outfit/i.test(d.vocabDress1) && /place|event|school|work|conference|setting/i.test(d.vocabDress2)
+                },
+                {
+                    label: '4. Occupation',
+                    ok: /job|work|career|profession|trade/i.test(d.vocabOcc1)
+                }
+            ];
+
+            const passedCount = checks.filter(c => c.ok).length;
+            const box = document.getElementById('vocab-feedback');
+            box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-amber-50', 'text-amber-900', 'border-amber-200');
+
+            if (passedCount === 4) {
+                box.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                box.innerHTML = `<strong>Great job! (4/4 Key Terms Verified)</strong> All four vocabulary definitions include the core business concepts. You're ready for Step 3!`;
+            } else {
+                const missing = checks.filter(c => !c.ok).map(c => c.label).join(', ');
+                box.classList.add('bg-amber-50', 'text-amber-900', 'border', 'border-amber-200');
+                box.innerHTML = `<strong>${passedCount}/4 Key Terms Match Core Keywords.</strong> Double-check: <em>${missing}</em> (use the "Need a hint?" links if you're stuck, or continue whenever you're ready).`;
+            }
+        }
+
+        function insertSentenceStarter() {
+            const textarea = document.getElementById('selfReflection');
+            const starter = 'In the future, I am interested in an occupation in [type your career field here]. Joining FBLA could help me reach this goal because ';
+            if (!textarea.value.trim()) {
+                textarea.value = starter;
+            } else if (!textarea.value.includes('In the future, I am interested in an occupation in')) {
+                textarea.value = starter + '\n' + textarea.value;
+            }
+            textarea.focus();
+            saveData();
+            renderStep5Review();
+        }
+
+        // =========================================================================
+        // STEP 5 VALIDATION & LIVE PREVIEW
+        // =========================================================================
+        function renderStep5Review() {
+            const d = getFormData();
+
+            // Update dynamic filename
+            const safeName = (d.studentName || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
+            document.getElementById('preview-filename').textContent = `${safeName}_What_is_FBLA_Notes.pdf`;
+
+            // Check for missing fields grouped by step
+            const missingByStep = [];
+            if (!d.studentName || !d.classPeriod) {
+                missingByStep.push({ step: 1, name: 'Step 1: Student Name or Class Period' });
+            }
+            if (!d.vocabCreed1 || !d.vocabCreed2 || !d.vocabEthics1 || !d.vocabEthics2 || !d.vocabDress1 || !d.vocabDress2 || !d.vocabOcc1) {
+                missingByStep.push({ step: 2, name: 'Step 2: Key Vocabulary blanks' });
+            }
+            if (!d.acronymF || !d.acronymB || !d.acronymL || !d.acronymA || !d.fblaHistory || !d.fblaMission || !d.dressAllowed1 || !d.dressNotAllowed1 || !d.creedBullet1 || !d.creedWhy1) {
+                missingByStep.push({ step: 3, name: 'Step 3: FBLA Research items' });
+            }
+            if (!d.heroName || !d.heroBusiness || !d.heroProduct || !d.heroBio || !d.heroConnection) {
+                missingByStep.push({ step: 4, name: 'Step 4: My Business Hero fields' });
+            }
+            if (!d.selfReflection || d.selfReflection.includes('[type your career field here]')) {
+                missingByStep.push({ step: 5, name: 'Step 5: Self-Reflection response' });
+            }
+
+            const summaryEl = document.getElementById('validation-summary');
+            if (missingByStep.length === 0) {
+                summaryEl.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center gap-3 text-emerald-900 text-sm">
+                        <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0">✓</span>
+                        <span><strong>All sections complete!</strong> Click <strong>Download PDF for Canvas</strong> to save your work.</span>
+                    </div>
+                `;
+            } else {
+                const links = missingByStep.map(m =>
+                    `<button type="button" onclick="goToStep(${m.step})" class="underline font-semibold hover:text-amber-950">${m.name}</button>`
+                ).join(' • ');
+                summaryEl.innerHTML = `
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-amber-900 text-xs sm:text-sm">
+                        <p class="font-bold mb-1">⚠️ Some fields are still blank (you can still export now or click below to finish them):</p>
+                        <div class="flex flex-wrap gap-x-2 gap-y-1">${links}</div>
+                    </div>
+                `;
+            }
+
+            // Render Live Preview
+            const previewEl = document.getElementById('live-preview-content');
+            previewEl.innerHTML = `
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="font-bold text-fbla-navy">Header Info</p>
+                    <p><strong>Name:</strong> ${escapeHtml(d.studentName || '—')} | <strong>Date:</strong> ${escapeHtml(d.assignmentDate || '—')} | <strong>Period:</strong> ${escapeHtml(d.classPeriod || '—')}</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="font-bold text-fbla-navy">Part 1: Key Vocabulary</p>
+                    <ul class="list-disc pl-5 space-y-1 mt-1">
+                        <li><strong>Creed:</strong> A ${escapeHtml(d.vocabCreed1 || '___')} statement or set of ${escapeHtml(d.vocabCreed2 || '___')} people follow.</li>
+                        <li><strong>Code of Ethics:</strong> A set of ${escapeHtml(d.vocabEthics1 || '___')} that guide how people should ${escapeHtml(d.vocabEthics2 || '___')} in a particular profession or situation.</li>
+                        <li><strong>Dress Code:</strong> A set of rules about what ${escapeHtml(d.vocabDress1 || '___')} is acceptable to wear in a certain ${escapeHtml(d.vocabDress2 || '___')} or situation.</li>
+                        <li><strong>Occupation:</strong> The ${escapeHtml(d.vocabOcc1 || '___')} someone does to earn money or contribute to society.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="font-bold text-fbla-navy">Part 2: FBLA Research</p>
+                    <p class="mt-1"><strong>Acronym:</strong> ${escapeHtml([d.acronymF, d.acronymB, d.acronymL, d.acronymA].filter(Boolean).join(' ') || '—')}</p>
+                    <p class="mt-1"><strong>History:</strong> ${escapeHtml(d.fblaHistory || '—')}</p>
+                    <p class="mt-1"><strong>Mission:</strong> ${escapeHtml(d.fblaMission || '—')}</p>
+                    <p class="mt-1"><strong>Allowed Attire:</strong> ${escapeHtml([d.dressAllowed1, d.dressAllowed2, d.dressAllowed3].filter(Boolean).join(', ') || '—')}</p>
+                    <p class="mt-1"><strong>Not Allowed:</strong> ${escapeHtml([d.dressNotAllowed1, d.dressNotAllowed2].filter(Boolean).join(', ') || '—')}</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="font-bold text-fbla-navy">Part 3: My Business Hero</p>
+                    <p class="mt-1"><strong>Hero:</strong> ${escapeHtml(d.heroName || '—')} (${escapeHtml(d.heroBusiness || '—')})</p>
+                    <p class="mt-1"><strong>Product/Service:</strong> ${escapeHtml(d.heroProduct || '—')}</p>
+                    <p class="mt-1"><strong>Bio:</strong> ${escapeHtml(d.heroBio || '—')}</p>
+                    <p class="mt-1"><strong>FBLA Connection:</strong> ${escapeHtml(d.heroConnection || '—')}</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <p class="font-bold text-fbla-navy">Part 4: Self-Reflection</p>
+                    <p class="mt-1">${escapeHtml(d.selfReflection || '—')}</p>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // =========================================================================
+        // PDF GENERATION (jsPDF + AutoTable with window.print() Fallback)
+        // =========================================================================
+        function generatePDF() {
+            const d = getFormData();
+            const safeName = (d.studentName || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_');
+            const filename = `${safeName}_What_is_FBLA_Notes.pdf`;
+
+            try {
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('jsPDF library unavailable');
+                }
+
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const margin = 40;
+                const contentWidth = pageWidth - margin * 2;
+                let y = 40;
+
+                // Colors
+                const navy = [0, 45, 114];
+                const gold = [242, 169, 0];
+                const slateDark = [30, 41, 59];
+                const slateMuted = [100, 116, 139];
+
+                // Helper to check page overflow
+                function checkPageBreak(neededHeight) {
+                    if (y + neededHeight > pageHeight - 45) {
+                        doc.addPage();
+                        y = 40;
+                    }
+                }
+
+                // Helper for section headers
+                function addSectionHeader(title) {
+                    checkPageBreak(36);
+                    doc.setFillColor(...navy);
+                    doc.roundedRect(margin, y, contentWidth, 24, 4, 4, 'F');
+                    doc.setTextColor(255, 255, 255);
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(11);
+                    doc.text(title, margin + 10, y + 16);
+                    y += 32;
+                }
+
+                // Helper for wrapped label + text blocks
+                function addLabeledBlock(label, text) {
+                    const cleanText = text || '(No response entered)';
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(...navy);
+                    const labelLines = doc.splitTextToSize(label, contentWidth);
+
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(...slateDark);
+                    const bodyLines = doc.splitTextToSize(cleanText, contentWidth - 8);
+
+                    const totalHeight = (labelLines.length * 12) + (bodyLines.length * 13) + 10;
+                    checkPageBreak(totalHeight);
+
+                    doc.setFont('helvetica', 'bold');
+                    doc.setTextColor(...navy);
+                    doc.text(labelLines, margin, y);
+                    y += labelLines.length * 12 + 2;
+
+                    doc.setFont('helvetica', 'normal');
+                    doc.setTextColor(...slateDark);
+                    doc.text(bodyLines, margin + 6, y);
+                    y += bodyLines.length * 13 + 8;
+                }
+
+                // ---- DOCUMENT HEADER BANNER ----
+                doc.setFillColor(...navy);
+                doc.rect(0, 0, pageWidth, 68, 'F');
+                doc.setFillColor(...gold);
+                doc.rect(0, 68, pageWidth, 4, 'F');
+
+                doc.setTextColor(...gold);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9);
+                doc.text('CAREER & TECHNOLOGY EDUCATION • GUIDED NOTES PACKET', margin, 24);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(18);
+                doc.text('What is FBLA?', margin, 48);
+
+                y = 88;
+
+                // ---- STUDENT INFO BAR ----
+                doc.setFillColor(241, 245, 249);
+                doc.setDrawColor(203, 213, 225);
+                doc.roundedRect(margin, y, contentWidth, 30, 4, 4, 'FD');
+
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9.5);
+                doc.setTextColor(...navy);
+                doc.text(`Student: `, margin + 10, y + 19);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(...slateDark);
+                doc.text(`${d.studentName || '________________'}`, margin + 55, y + 19);
+
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(...navy);
+                doc.text(`Date: `, margin + 275, y + 19);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(...slateDark);
+                doc.text(`${d.assignmentDate || '__________'}`, margin + 305, y + 19);
+
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(...navy);
+                doc.text(`Period: `, margin + 410, y + 19);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(...slateDark);
+                doc.text(`${d.classPeriod || '____'}`, margin + 450, y + 19);
+
+                y += 44;
+
+                // ---- PART 1: KEY VOCABULARY ----
+                addSectionHeader('Part 1: Key Vocabulary');
+                const vocabItems = [
+                    `1. Creed: A ${d.vocabCreed1 || '________'} statement or set of ${d.vocabCreed2 || '________'} people follow.`,
+                    `2. Code of Ethics: A set of ${d.vocabEthics1 || '________'} that guide how people should ${d.vocabEthics2 || '________'} in a particular profession or situation.`,
+                    `3. Dress Code: A set of rules about what ${d.vocabDress1 || '________'} is acceptable to wear in a certain ${d.vocabDress2 || '________'} or situation.`,
+                    `4. Occupation: The ${d.vocabOcc1 || '________'} someone does to earn money or contribute to society.`
+                ];
+                vocabItems.forEach(item => {
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9.5);
+                    doc.setTextColor(...slateDark);
+                    const lines = doc.splitTextToSize(item, contentWidth - 6);
+                    checkPageBreak(lines.length * 13 + 6);
+                    doc.text(lines, margin + 4, y);
+                    y += lines.length * 13 + 6;
+                });
+                y += 6;
+
+                // ---- PART 2: FBLA RESEARCH ----
+                addSectionHeader('Part 2: FBLA Research');
+                const acronymFull = `F: ${d.acronymF || '____'}   |   B: ${d.acronymB || '____'}   |   L: ${d.acronymL || '____'}   |   A: ${d.acronymA || '____'}`;
+                addLabeledBlock('1. What does FBLA stand for?', acronymFull);
+                addLabeledBlock('2. History: How and when did FBLA begin?', d.fblaHistory);
+                addLabeledBlock('3. Mission / Purpose: What is the main goal of FBLA?', d.fblaMission);
+
+                // Dress Code Table via autoTable
+                checkPageBreak(90);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9.5);
+                doc.setTextColor(...navy);
+                doc.text('4. Official Dress Code:', margin, y);
+                y += 8;
+
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    head: [['Allowed / Required Attire (3)', 'Not Allowed Attire (2)']],
+                    body: [
+                        [
+                            `1. ${d.dressAllowed1 || '—'}\n2. ${d.dressAllowed2 || '—'}\n3. ${d.dressAllowed3 || '—'}`,
+                            `1. ${d.dressNotAllowed1 || '—'}\n2. ${d.dressNotAllowed2 || '—'}`
+                        ]
+                    ],
+                    headStyles: { fillColor: navy, textColor: 255, fontSize: 9, fontStyle: 'bold' },
+                    bodyStyles: { fontSize: 9, textColor: slateDark, cellPadding: 6 },
+                    theme: 'grid'
+                });
+                y = doc.lastAutoTable.finalY + 14;
+
+                // Creed & Code of Ethics Table via autoTable
+                checkPageBreak(110);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9.5);
+                doc.setTextColor(...navy);
+                doc.text('5. FBLA Creed & Code of Ethics:', margin, y);
+                y += 8;
+
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    head: [['#', 'Creed or Code of Ethics Bullet Point', 'Why It Matters to Me (In Plain English)']],
+                    body: [
+                        ['1', d.creedBullet1 || '—', d.creedWhy1 || '—'],
+                        ['2', d.creedBullet2 || '—', d.creedWhy2 || '—'],
+                        ['3', d.creedBullet3 || '—', d.creedWhy3 || '—']
+                    ],
+                    columnStyles: {
+                        0: { cellWidth: 24, halign: 'center', fontStyle: 'bold' },
+                        1: { cellWidth: (contentWidth - 24) / 2 },
+                        2: { cellWidth: (contentWidth - 24) / 2 }
+                    },
+                    headStyles: { fillColor: navy, textColor: 255, fontSize: 9, fontStyle: 'bold' },
+                    bodyStyles: { fontSize: 9, textColor: slateDark, cellPadding: 6 },
+                    theme: 'grid'
+                });
+                y = doc.lastAutoTable.finalY + 16;
+
+                // ---- PART 3: MY BUSINESS HERO ----
+                addSectionHeader('Part 3: My Business Hero');
+                doc.autoTable({
+                    startY: y,
+                    margin: { left: margin, right: margin },
+                    body: [
+                        ['Name of Business Hero', d.heroName || '—', 'Business / Brand', d.heroBusiness || '—'],
+                        [{ content: 'What do they sell or do?', styles: { fontStyle: 'bold', textColor: navy } }, { content: d.heroProduct || '—', colSpan: 3 }],
+                        [{ content: 'Quick Biography', styles: { fontStyle: 'bold', textColor: navy } }, { content: d.heroBio || '—', colSpan: 3 }],
+                        [{ content: 'The FBLA Connection', styles: { fontStyle: 'bold', textColor: navy } }, { content: d.heroConnection || '—', colSpan: 3 }]
+                    ],
+                    columnStyles: {
+                        0: { cellWidth: 115, fontStyle: 'bold', textColor: navy, fillColor: [248, 250, 252] },
+                        1: { cellWidth: 150 },
+                        2: { cellWidth: 95, fontStyle: 'bold', textColor: navy, fillColor: [248, 250, 252] },
+                        3: { cellWidth: contentWidth - 360 }
+                    },
+                    bodyStyles: { fontSize: 9, textColor: slateDark, cellPadding: 6 },
+                    theme: 'grid'
+                });
+                y = doc.lastAutoTable.finalY + 16;
+
+                // ---- PART 4: SELF-REFLECTION ----
+                addSectionHeader('Part 4: Self-Reflection');
+                addLabeledBlock('How could joining FBLA help you with your future job or career goals?', d.selfReflection);
+
+                // Footer page numbers
+                const pageCount = doc.internal.getNumberOfPages();
+                for (let i = 1; i <= pageCount; i++) {
+                    doc.setPage(i);
+                    doc.setFontSize(8);
+                    doc.setTextColor(...slateMuted);
+                    doc.text(`What is FBLA? Guided Notes • ${d.studentName || 'Student'} • Page ${i} of ${pageCount}`, margin, pageHeight - 20);
+                }
+
+                doc.save(filename);
+                showToast(`Downloaded "${filename}" — Ready to upload to Canvas!`);
+            } catch (err) {
+                console.warn('jsPDF failed, triggering clean print fallback:', err);
+                triggerPrintFallback(d);
+            }
+        }
+
+        function triggerPrintFallback(d) {
+            const printArea = document.getElementById('print-fallback-area');
+            printArea.innerHTML = `
+                <h1 style="font-size:20px;color:#002D72;margin-bottom:4px;">What is FBLA? Guided Notes Packet</h1>
+                <p style="margin-bottom:16px;"><strong>Name:</strong> ${escapeHtml(d.studentName)} | <strong>Date:</strong> ${escapeHtml(d.assignmentDate)} | <strong>Period:</strong> ${escapeHtml(d.classPeriod)}</p>
+                <hr/>
+                <h3>Part 1: Key Vocabulary</h3>
+                <p>1. <strong>Creed:</strong> A ${escapeHtml(d.vocabCreed1)} statement or set of ${escapeHtml(d.vocabCreed2)} people follow.</p>
+                <p>2. <strong>Code of Ethics:</strong> A set of ${escapeHtml(d.vocabEthics1)} that guide how people should ${escapeHtml(d.vocabEthics2)} in a particular profession or situation.</p>
+                <p>3. <strong>Dress Code:</strong> A set of rules about what ${escapeHtml(d.vocabDress1)} is acceptable to wear in a certain ${escapeHtml(d.vocabDress2)} or situation.</p>
+                <p>4. <strong>Occupation:</strong> The ${escapeHtml(d.vocabOcc1)} someone does to earn money or contribute to society.</p>
+                <h3>Part 2: FBLA Research</h3>
+                <p><strong>1. Acronym:</strong> ${escapeHtml([d.acronymF, d.acronymB, d.acronymL, d.acronymA].join(' '))}</p>
+                <p><strong>2. History:</strong> ${escapeHtml(d.fblaHistory)}</p>
+                <p><strong>3. Mission:</strong> ${escapeHtml(d.fblaMission)}</p>
+                <p><strong>4. Dress Code:</strong> Allowed: ${escapeHtml([d.dressAllowed1, d.dressAllowed2, d.dressAllowed3].join(', '))} | Not Allowed: ${escapeHtml([d.dressNotAllowed1, d.dressNotAllowed2].join(', '))}</p>
+                <p><strong>5. Creed &amp; Code of Ethics:</strong><br/>
+                #1: ${escapeHtml(d.creedBullet1)} — <em>${escapeHtml(d.creedWhy1)}</em><br/>
+                #2: ${escapeHtml(d.creedBullet2)} — <em>${escapeHtml(d.creedWhy2)}</em><br/>
+                #3: ${escapeHtml(d.creedBullet3)} — <em>${escapeHtml(d.creedWhy3)}</em></p>
+                <h3>Part 3: My Business Hero</h3>
+                <p><strong>Hero &amp; Business:</strong> ${escapeHtml(d.heroName)} (${escapeHtml(d.heroBusiness)})</p>
+                <p><strong>Product/Service:</strong> ${escapeHtml(d.heroProduct)}</p>
+                <p><strong>Biography:</strong> ${escapeHtml(d.heroBio)}</p>
+                <p><strong>FBLA Connection:</strong> ${escapeHtml(d.heroConnection)}</p>
+                <h3>Part 4: Self-Reflection</h3>
+                <p>${escapeHtml(d.selfReflection)}</p>
+            `;
+            window.print();
+        }
+
+        // =========================================================================
+        // MODAL & TOAST HELPERS
+        // =========================================================================
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetForm() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.querySelectorAll('[data-field]').forEach(el => {
+                if (el.type === 'checkbox') {
+                    el.checked = false;
+                } else {
+                    el.value = '';
+                }
+            });
+            setDefaultDateIfEmpty();
+            closeResetModal();
+            goToStep(1);
+            showToast('Form cleared and reset.');
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
