@@ -1,1850 +1,1393 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What is FBLA? | Interactive Guided Notes</title>
-    <style>
-        /* =========================================================================
-           1. CSS VARIABLES & RESET (100% SELF-CONTAINED - ZERO EXTERNAL CDNS)
-           ========================================================================= */
-        :root {
-            --fbla-navy: #002D72;
-            --fbla-navy-dark: #001E4D;
-            --fbla-navy-light: #EBF1FA;
-            --fbla-navy-border: #C2D4EE;
-            --fbla-gold: #F2A900;
-            --fbla-gold-dark: #B57D00;
-            --fbla-gold-light: #FEF6E0;
-            --bg-page: #F1F5F9;
-            --bg-card: #FFFFFF;
-            --bg-subtle: #F8FAFC;
-            --text-main: #1E293B;
-            --text-muted: #475569;
-            --text-light: #64748B;
-            --border-color: #CBD5E1;
-            --success-bg: #ECFDF5;
-            --success-border: #6EE7B7;
-            --success-text: #065F46;
-            --danger-bg: #FEF2F2;
-            --danger-border: #FCA5A5;
-            --danger-text: #991B1B;
-            --warn-bg: #FFFBEB;
-            --warn-border: #FCD34D;
-            --warn-text: #92400E;
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 14px;
-            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.10);
-        }
-
-        *, *::before, *::after {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.55;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* =========================================================================
-           2. HEADER & 5-STEP PROGRESS NAVIGATION
-           ========================================================================= */
-        .app-header {
-            background-color: var(--fbla-navy);
-            color: #FFFFFF;
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            box-shadow: var(--shadow-md);
-            border-bottom: 4px solid var(--fbla-gold);
-        }
-
-        .header-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 14px 20px;
-        }
-
-        .header-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .brand-group {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-badge {
-            background-color: var(--fbla-gold);
-            color: var(--fbla-navy);
-            font-weight: 800;
-            font-size: 15px;
-            letter-spacing: 0.5px;
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
-        }
-
-        .brand-kicker {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--fbla-gold);
-        }
-
-        .brand-title {
-            margin: 0;
-            font-size: 19px;
-            font-weight: 700;
-            line-height: 1.25;
-            color: #FFFFFF;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .save-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background-color: var(--fbla-navy-dark);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #6EE7B7;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 999px;
-        }
-
-        .save-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: #34D399;
-        }
-
-        .btn-reset-header {
-            background-color: rgba(255, 255, 255, 0.12);
-            color: #FFFFFF;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            border-radius: var(--radius-sm);
-            padding: 6px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.15s ease;
-        }
-
-        .btn-reset-header:hover {
-            background-color: #DC2626;
-            border-color: #DC2626;
-        }
-
-        /* Progress Bar & Step Tabs */
-        .progress-area {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.16);
-        }
-
-        .progress-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .progress-step-label {
-            color: var(--fbla-gold);
-        }
-
-        .progress-pct-label {
-            color: #CBD5E1;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background-color: var(--fbla-navy-dark);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background-color: var(--fbla-gold);
-            border-radius: 999px;
-            transition: width 0.25s ease;
-        }
-
-        .step-tabs {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
-            margin-top: 10px;
-        }
-
-        .step-tab {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #E2E8F0;
-            border: 1px solid transparent;
-            border-radius: var(--radius-sm);
-            padding: 7px 8px;
-            font-size: 12px;
-            font-weight: 600;
-            text-align: left;
-            cursor: pointer;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            transition: all 0.15s ease;
-        }
-
-        .step-tab:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .step-tab.active {
-            background-color: var(--fbla-gold);
-            color: var(--fbla-navy);
-            font-weight: 700;
-        }
-
-        @media (max-width: 680px) {
-            .step-tabs {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .brand-title {
-                font-size: 16px;
-            }
-        }
-
-        /* =========================================================================
-           3. MAIN WORKSPACE & CARDS
-           ========================================================================= */
-        .main-container {
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 22px 20px 40px 20px;
-            flex: 1;
-        }
-
-        .goal-banner {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 5px solid var(--fbla-gold);
-            border-radius: var(--radius-md);
-            padding: 14px 18px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .goal-icon {
-            background-color: var(--fbla-gold-light);
-            color: var(--fbla-navy);
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-
-        .goal-title {
-            margin: 0;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--fbla-navy);
-        }
-
-        .goal-text {
-            margin: 3px 0 0 0;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 20px;
-        }
-
-        .card-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 16px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #E2E8F0;
-        }
-
-        .part-tag {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--fbla-gold-dark);
-            margin-bottom: 4px;
-        }
-
-        .card-title {
-            margin: 0;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--fbla-navy);
-        }
-
-        .card-subtitle {
-            margin: 4px 0 0 0;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .step-panel {
-            display: none;
-            animation: fadeSlide 0.2s ease-out;
-        }
-
-        .step-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* =========================================================================
-           4. FORM CONTROLS, INPUTS, GRIDS & CALLOUTS
-           ========================================================================= */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 16px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        @media (max-width: 720px) {
-            .grid-3, .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            .grid-4 {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .field-group {
-            margin-bottom: 20px;
-        }
-
-        .field-group:last-child {
-            margin-bottom: 0;
-        }
-
-        label.field-label {
-            display: block;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--fbla-navy);
-            margin-bottom: 6px;
-        }
-
-        label.field-label .req {
-            color: #DC2626;
-        }
-
-        label.field-label .sub-hint {
-            font-weight: 400;
-            font-size: 13px;
-            color: var(--text-muted);
-        }
-
-        input[type="text"],
-        input[type="date"],
-        select,
-        textarea {
-            width: 100%;
-            font-family: inherit;
-            font-size: 15px;
-            color: var(--text-main);
-            background-color: #FFFFFF;
-            border: 1.5px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        input[type="text"]:focus,
-        input[type="date"]:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--fbla-navy);
-            box-shadow: 0 0 0 3px rgba(0, 45, 114, 0.15);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 76px;
-        }
-
-        /* Info & Research Callouts */
-        .callout-navy {
-            background-color: var(--fbla-navy-light);
-            border: 1px solid var(--fbla-navy-border);
-            border-left: 4px solid var(--fbla-navy);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            color: var(--text-main);
-        }
-
-        .callout-navy strong {
-            color: var(--fbla-navy);
-        }
-
-        .callout-navy a {
-            color: var(--fbla-navy);
-            font-weight: 700;
-            text-decoration: underline;
-        }
-
-        .callout-gold {
-            background-color: var(--fbla-gold-light);
-            border: 1px solid #F5D061;
-            border-left: 4px solid var(--fbla-gold);
-            border-radius: var(--radius-md);
-            padding: 14px 16px;
-            margin-bottom: 16px;
-            font-size: 14px;
-        }
-
-        .research-tip {
-            background-color: var(--fbla-navy-light);
-            border: 1px solid var(--fbla-navy-border);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            margin-bottom: 10px;
-            font-size: 13px;
-            color: var(--text-main);
-        }
-
-        .research-tip a {
-            color: var(--fbla-navy);
-            font-weight: 700;
-        }
-
-        /* Vocabulary Cards */
-        .vocab-box {
-            background-color: var(--bg-subtle);
-            border: 1px solid #E2E8F0;
-            border-radius: var(--radius-md);
-            padding: 16px;
-            margin-bottom: 14px;
-        }
-
-        .vocab-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .vocab-term {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--fbla-navy);
-        }
-
-        .btn-hint {
-            background: none;
-            border: none;
-            color: var(--fbla-navy);
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
-            padding: 4px 6px;
-        }
-
-        .btn-hint:hover {
-            color: var(--fbla-gold-dark);
-        }
-
-        .hint-drawer {
-            display: none;
-            background-color: var(--fbla-gold-light);
-            border: 1px solid #F5D061;
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            margin-bottom: 12px;
-            font-size: 13px;
-            color: var(--text-main);
-        }
-
-        .hint-drawer.open {
-            display: block;
-        }
-
-        .inline-sentence {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            font-size: 15px;
-            color: var(--text-main);
-        }
-
-        .inline-input {
-            width: 190px !important;
-            padding: 7px 10px !important;
-            font-weight: 600;
-            color: var(--fbla-navy) !important;
-        }
-
-        @media (max-width: 540px) {
-            .inline-input {
-                width: 100% !important;
-            }
-        }
-
-        /* Acronym Boxes */
-        .acronym-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 8px;
-        }
-
-        .acronym-letter {
-            width: 34px;
-            height: 34px;
-            background-color: var(--fbla-navy);
-            color: var(--fbla-gold);
-            font-weight: 800;
-            font-size: 16px;
-            border-radius: var(--radius-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        /* Dress Code Panels */
-        .dress-allowed {
-            background-color: var(--success-bg);
-            border: 1px solid var(--success-border);
-            border-radius: var(--radius-md);
-            padding: 16px;
-        }
-
-        .dress-allowed h4 {
-            margin: 0 0 12px 0;
-            font-size: 14px;
-            color: var(--success-text);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .dress-denied {
-            background-color: var(--danger-bg);
-            border: 1px solid var(--danger-border);
-            border-radius: var(--radius-md);
-            padding: 16px;
-        }
-
-        .dress-denied h4 {
-            margin: 0 0 12px 0;
-            font-size: 14px;
-            color: var(--danger-text);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .stack-inputs {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* Creed & Ethics Table */
-        .table-wrap {
-            overflow-x: auto;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-        }
-
-        table.data-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 560px;
-        }
-
-        table.data-table th {
-            background-color: var(--fbla-navy);
-            color: #FFFFFF;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 11px 12px;
-            text-align: left;
-        }
-
-        table.data-table td {
-            padding: 10px;
-            border-top: 1px solid #E2E8F0;
-            vertical-align: top;
-        }
-
-        table.data-table td.num-col {
-            width: 42px;
-            text-align: center;
-            font-weight: 700;
-            color: var(--fbla-navy);
-            background-color: var(--bg-subtle);
-            vertical-align: middle;
-        }
-
-        /* =========================================================================
-           5. BUTTONS, FEEDBACK BANNERS & STEP 5 CHECKLIST
-           ========================================================================= */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            padding: 11px 18px;
-            border-radius: var(--radius-sm);
-            border: 1.5px solid transparent;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .btn-navy {
-            background-color: var(--fbla-navy);
-            color: #FFFFFF;
-        }
-
-        .btn-navy:hover {
-            background-color: var(--fbla-navy-dark);
-        }
-
-        .btn-navy-outline {
-            background-color: var(--fbla-navy-light);
-            color: var(--fbla-navy);
-            border-color: var(--fbla-navy-border);
-        }
-
-        .btn-navy-outline:hover {
-            background-color: var(--fbla-navy);
-            color: #FFFFFF;
-        }
-
-        .btn-gold {
-            background-color: var(--fbla-gold);
-            color: var(--fbla-navy);
-            border-color: var(--fbla-navy);
-            font-size: 16px;
-            padding: 13px 24px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .btn-gold:hover {
-            background-color: #E09C00;
-        }
-
-        .btn-secondary {
-            background-color: #FFFFFF;
-            color: var(--text-main);
-            border-color: var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            background-color: var(--bg-subtle);
-        }
-
-        .btn-secondary:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .btn-danger {
-            background-color: #DC2626;
-            color: #FFFFFF;
-        }
-
-        .btn-danger:hover {
-            background-color: #B91C1C;
-        }
-
-        .feedback-box {
-            display: none;
-            padding: 12px 16px;
-            border-radius: var(--radius-sm);
-            font-size: 14px;
-            margin-bottom: 18px;
-        }
-
-        .feedback-box.show {
-            display: block;
-        }
-
-        .feedback-success {
-            background-color: var(--success-bg);
-            border: 1px solid var(--success-border);
-            color: var(--success-text);
-        }
-
-        .feedback-warn {
-            background-color: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            color: var(--warn-text);
-        }
-
-        .starter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background-color: var(--fbla-gold-light);
-            border: 1px solid #F5D061;
-            border-radius: var(--radius-sm);
-            padding: 12px 14px;
-            margin-bottom: 12px;
-            font-size: 13px;
-        }
-
-        /* Completion Checklist */
-        .checklist-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin: 16px 0;
-        }
-
-        @media (max-width: 600px) {
-            .checklist-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .check-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-color);
-            background-color: var(--bg-subtle);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .check-item.done {
-            background-color: var(--success-bg);
-            border-color: var(--success-border);
-            color: var(--success-text);
-        }
-
-        .check-item.incomplete {
-            background-color: var(--warn-bg);
-            border-color: var(--warn-border);
-            color: var(--warn-text);
-        }
-
-        .nav-footer {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-color);
-            margin-top: 10px;
-        }
-
-        /* =========================================================================
-           6. CUSTOM MODAL DIALOG (NO NATIVE CONFIRM/ALERT)
-           ========================================================================= */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background-color: rgba(15, 23, 42, 0.6);
-            z-index: 100;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-box {
-            background-color: #FFFFFF;
-            border-radius: var(--radius-lg);
-            max-width: 440px;
-            width: 100%;
-            padding: 24px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--border-color);
-        }
-
-        .modal-title {
-            margin: 0 0 8px 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: #0F172A;
-        }
-
-        .modal-body {
-            margin: 0 0 20px 0;
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-        }
-
-        /* =========================================================================
-           7. PRINT STYLESHEET (@media print) - NATIVE CHROMEBOOK SAVE AS PDF
-           ========================================================================= */
-        #printReport {
-            display: none;
-        }
-
-        @media print {
-            @page {
-                size: letter portrait;
-                margin: 0.45in;
-            }
-
-            body {
-                background-color: #FFFFFF !important;
-                color: #000000 !important;
-                font-size: 10.5pt;
-                line-height: 1.4;
-            }
-
-            /* Hide interactive web app UI */
-            .app-header,
-            .main-container,
-            .modal-backdrop {
-                display: none !important;
-            }
-
-            /* Show clean formatted worksheet report */
-            #printReport {
-                display: block !important;
-                width: 100%;
-            }
-
-            .pr-banner {
-                border-bottom: 3px solid #002D72;
-                padding-bottom: 8px;
-                margin-bottom: 12px;
-                display: flex;
-                justify-content: space-between;
-                align-items: flex-end;
-            }
-
-            .pr-banner-title {
-                margin: 0;
-                font-size: 17pt;
-                font-weight: 800;
-                color: #002D72;
-            }
-
-            .pr-banner-sub {
-                margin: 0;
-                font-size: 9pt;
-                font-weight: 700;
-                text-transform: uppercase;
-                color: #475569;
-                letter-spacing: 0.5px;
-            }
-
-            .pr-meta-bar {
-                display: flex;
-                justify-content: space-between;
-                background-color: #F1F5F9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                border: 1px solid #94A3B8;
-                padding: 8px 12px;
-                border-radius: 4px;
-                margin-bottom: 14px;
-                font-size: 10pt;
-            }
-
-            .pr-section {
-                margin-bottom: 14px;
-                break-inside: avoid;
-            }
-
-            .pr-section-title {
-                background-color: #002D72 !important;
-                color: #FFFFFF !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                font-size: 11pt;
-                font-weight: 700;
-                padding: 5px 10px;
-                margin: 0 0 8px 0;
-                border-radius: 3px;
-            }
-
-            .pr-item {
-                margin-bottom: 7px;
-            }
-
-            .pr-label {
-                font-weight: 700;
-                color: #002D72;
-            }
-
-            .pr-answer {
-                margin: 2px 0 6px 0;
-                padding: 5px 8px;
-                border-left: 2.5px solid #CBD5E1;
-                background-color: #FAFAFA !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                white-space: pre-wrap;
-            }
-
-            table.pr-table {
-                width: 100%;
-                border-collapse: collapse;
-                margin-top: 4px;
-                margin-bottom: 8px;
-                font-size: 9.5pt;
-            }
-
-            table.pr-table th {
-                background-color: #E2E8F0 !important;
-                color: #0F172A !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-                border: 1px solid #94A3B8;
-                padding: 5px 8px;
-                text-align: left;
-                font-weight: 700;
-            }
-
-            table.pr-table td {
-                border: 1px solid #94A3B8;
-                padding: 5px 8px;
-                vertical-align: top;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is FBLA? Interactive Guided Notes</title>
+  <style>
+    :root {
+      --fbla-navy: #002D72;
+      --fbla-navy-dark: #001f4d;
+      --fbla-gold: #F2A900;
+      --fbla-gold-light: #fef9c3;
+      --fbla-gold-border: #eab308;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --green-50: #f0fdf4;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --red-50: #fef2f2;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.5;
+    }
+
+    .app-header {
+      background-color: var(--fbla-navy);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 5px solid var(--fbla-gold);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--fbla-gold);
+      margin: 0 0 4px 0;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .save-status {
+      font-size: 12px;
+      background-color: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 20px;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .main-container {
+      max-width: 880px;
+      margin: 24px auto 48px auto;
+      padding: 0 16px;
+    }
+
+    /* Step Navigation Bar */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .stepper {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-btn {
+      background-color: #ffffff;
+      border: 2px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--fbla-navy);
+    }
+
+    .step-btn.active {
+      background-color: var(--fbla-navy);
+      border-color: var(--fbla-navy);
+      color: #ffffff;
+    }
+
+    .step-btn.completed {
+      border-color: var(--green-600);
+    }
+
+    .step-num {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .step-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Card Panels */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      display: none;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    .card-title {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+      color: var(--fbla-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      color: var(--slate-600);
+    }
+
+    /* Form Controls */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--red-600);
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--slate-500);
+      margin: -2px 0 6px 0;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--slate-800);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--fbla-navy);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 45, 114, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 78px;
+    }
+
+    /* Info & Callout Boxes */
+    .callout {
+      background-color: var(--slate-50);
+      border-left: 4px solid var(--fbla-navy);
+      border-top: 1px solid var(--slate-200);
+      border-right: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .callout-gold {
+      background-color: var(--fbla-gold-light);
+      border-left-color: var(--fbla-gold-border);
+      border-color: #fde047;
+    }
+
+    .resource-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .resource-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--fbla-navy);
+      background-color: #ffffff;
+      border: 1px solid var(--fbla-navy);
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .resource-link:hover {
+      background-color: var(--fbla-navy);
+      color: #ffffff;
+    }
+
+    /* Vocab Quick-Check */
+    .vocab-row {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .hint-btn {
+      background: none;
+      border: 1px solid var(--slate-300);
+      color: var(--fbla-navy);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .hint-btn:hover {
+      background-color: var(--slate-200);
+    }
+
+    .hint-box {
+      display: none;
+      font-size: 13px;
+      color: var(--fbla-navy);
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Creed Table */
+    .creed-item {
+      border: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Step 5 Mini-Game Styles */
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: var(--fbla-navy);
+      color: #ffffff;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--fbla-gold);
+    }
+
+    .hud-stat {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hud-val {
+      color: var(--fbla-gold);
+      font-size: 17px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .scenario-card {
+      border: 2px solid var(--slate-300);
+      border-radius: 10px;
+      padding: 20px;
+      background-color: var(--slate-50);
+      margin-bottom: 16px;
+    }
+
+    .scenario-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background-color: var(--fbla-gold);
+      color: var(--fbla-navy);
+      margin-bottom: 10px;
+    }
+
+    .scenario-prompt {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin: 0 0 16px 0;
+    }
+
+    .game-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .game-choices {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 8px;
+      border: 2px solid var(--slate-300);
+      background-color: #ffffff;
+      color: var(--slate-800);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--fbla-navy);
+      background-color: #eff6ff;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct {
+      background-color: var(--green-50);
+      border-color: var(--green-600);
+      color: var(--green-700);
+    }
+
+    .choice-btn.wrong {
+      background-color: var(--red-50);
+      border-color: var(--red-600);
+      color: var(--red-700);
+    }
+
+    .feedback-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .feedback-banner.pass {
+      display: block;
+      background-color: var(--green-50);
+      border: 1px solid var(--green-600);
+      color: var(--green-700);
+    }
+
+    .feedback-banner.fail {
+      display: block;
+      background-color: var(--red-50);
+      border: 1px solid var(--red-600);
+      color: var(--red-700);
+    }
+
+    .game-complete-box {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      background-color: var(--fbla-gold-light);
+      border: 2px solid var(--fbla-gold-border);
+      border-radius: 10px;
+    }
+
+    /* Navigation Footer Buttons */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--slate-200);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .btn-secondary {
+      background-color: var(--slate-200);
+      color: var(--slate-800);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--slate-300);
+    }
+
+    .btn-primary {
+      background-color: var(--fbla-navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--fbla-navy-dark);
+    }
+
+    .btn-gold {
+      background-color: var(--fbla-gold);
+      color: var(--fbla-navy);
+      border: 2px solid var(--fbla-navy);
+      font-size: 15px;
+      padding: 12px 24px;
+    }
+
+    .btn-gold:hover {
+      background-color: #eab308;
+    }
+
+    .starter-btn {
+      background-color: #eff6ff;
+      color: var(--fbla-navy);
+      border: 1px solid #93c5fd;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .starter-btn:hover {
+      background-color: #dbeafe;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--slate-500);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Print Report Styles (Hidden on Screen, Visible on Print/PDF) */
+    #printReport {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
+      }
+
+      .app-header,
+      .main-container {
+        display: none !important;
+      }
+
+      #printReport {
+        display: block !important;
+        width: 100%;
+      }
+
+      .print-banner {
+        border-bottom: 3px solid #002D72;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+
+      .print-banner h1 {
+        margin: 0;
+        font-size: 18pt;
+        color: #002D72;
+      }
+
+      .print-meta {
+        font-size: 10.5pt;
+        margin-bottom: 14px;
+        background: #f1f5f9;
+        padding: 8px 12px;
+        border: 1px solid #cbd5e1;
+      }
+
+      .print-section {
+        margin-bottom: 14px;
+        page-break-inside: avoid;
+      }
+
+      .print-section h2 {
+        font-size: 12.5pt;
+        color: #002D72;
+        border-bottom: 1px solid #94a3b8;
+        margin: 0 0 6px 0;
+        padding-bottom: 3px;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 10px;
+        font-size: 10pt;
+      }
+
+      .print-table th,
+      .print-table td {
+        border: 1px solid #94a3b8;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .print-table th {
+        background-color: #e2e8f0;
+        font-weight: 700;
+      }
+
+      .print-field {
+        margin-bottom: 6px;
+      }
+
+      .print-label {
+        font-weight: 700;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- ==================== TOP HEADER & PROGRESS ==================== -->
-    <header class="app-header">
-        <div class="header-inner">
-            <div class="header-top">
-                <div class="brand-group">
-                    <div class="brand-badge">FBLA</div>
-                    <div>
-                        <span class="brand-kicker">Career &amp; Technology Education</span>
-                        <h1 class="brand-title">What is FBLA? Interactive Guided Notes</h1>
-                    </div>
-                </div>
-                <div class="header-controls">
-                    <div class="save-badge" title="Your answers save automatically on this Chromebook">
-                        <span class="save-dot"></span>
-                        <span id="saveStatusText">Saved Locally</span>
-                    </div>
-                    <button type="button" class="btn-reset-header" onclick="openResetModal()">Clear Form / Reset</button>
-                </div>
-            </div>
-
-            <div class="progress-area">
-                <div class="progress-meta">
-                    <span class="progress-step-label" id="stepHeaderLabel">Step 1 of 5: Student Information</span>
-                    <span class="progress-pct-label" id="stepPctLabel">20%</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
-                </div>
-                <div class="step-tabs">
-                    <button type="button" class="step-tab active" id="tab-1" onclick="goToStep(1)">1. Student Info</button>
-                    <button type="button" class="step-tab" id="tab-2" onclick="goToStep(2)">2. Key Vocab</button>
-                    <button type="button" class="step-tab" id="tab-3" onclick="goToStep(3)">3. FBLA Research</button>
-                    <button type="button" class="step-tab" id="tab-4" onclick="goToStep(4)">4. Business Hero</button>
-                    <button type="button" class="step-tab" id="tab-5" onclick="goToStep(5)">5. Reflect &amp; PDF</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ==================== MAIN INTERACTIVE WORKSPACE ==================== -->
-    <main class="main-container">
-
-        <!-- Daily Objective Banner -->
-        <div class="goal-banner">
-            <div class="goal-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="16" x2="12" y2="12"></line>
-                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
-            </div>
-            <div>
-                <h2 class="goal-title">Today's Goal</h2>
-                <p class="goal-text">Understand what Future Business Leaders of America (FBLA) is, research how it operates, and connect its principles to a real-world business leader and your own future career.</p>
-            </div>
-        </div>
-
-        <!-- ==================== STEP 1: STUDENT INFORMATION ==================== -->
-        <section class="step-panel active" id="panel-1">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Getting Started</span>
-                        <h2 class="card-title">Student Information</h2>
-                        <p class="card-subtitle">Enter your name and class period below. This information will appear at the top of your PDF for Canvas.</p>
-                    </div>
-                </div>
-
-                <div class="callout-navy">
-                    <strong>Class Activator Note:</strong> We are watching the <em>What is FBLA?</em> opening video together as a class. Keep your <strong>What is FBLA? PowerPoint slides</strong> open from Canvas to help with Step 2 (Key Vocabulary).
-                </div>
-
-                <div class="grid-3">
-                    <div class="field-group">
-                        <label class="field-label" for="studentName">First &amp; Last Name <span class="req">*</span></label>
-                        <input type="text" id="studentName" data-field="studentName" placeholder="e.g., Jordan Taylor" required>
-                    </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="classPeriod">Class Period <span class="req">*</span></label>
-                        <select id="classPeriod" data-field="classPeriod" required>
-                            <option value="" disabled selected>Select Period...</option>
-                            <option value="7B">7B</option>
-                            <option value="6B">6B</option>
-                        </select>
-                    </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="assignmentDate">Date</label>
-                        <input type="date" id="assignmentDate" data-field="assignmentDate">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== STEP 2: KEY VOCABULARY ==================== -->
-        <section class="step-panel" id="panel-2">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Part 1 of 4</span>
-                        <h2 class="card-title">Key Vocabulary</h2>
-                        <p class="card-subtitle">Fill in the missing words using your class PowerPoint slides, then click <strong>Check Vocabulary</strong> to verify your answers.</p>
-                    </div>
-                    <button type="button" class="btn btn-navy-outline" onclick="checkVocabulary()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                        Check Vocabulary
-                    </button>
-                </div>
-
-                <div id="vocabFeedback" class="feedback-box"></div>
-
-                <!-- 1. Creed -->
-                <div class="vocab-box">
-                    <div class="vocab-header">
-                        <span class="vocab-term">1. Creed</span>
-                        <button type="button" class="btn-hint" onclick="toggleHint('hint-1')">Show / Hide Hint</button>
-                    </div>
-                    <div class="hint-drawer" id="hint-1">
-                        <strong>Slide Definition:</strong> "Creed is a <em>belief</em> statement or set of <em>principles</em> people follow."
-                    </div>
-                    <div class="inline-sentence">
-                        <span>"A</span>
-                        <input type="text" class="inline-input" id="vocabCreed1" data-field="vocabCreed1" placeholder="belief">
-                        <span>statement or set of</span>
-                        <input type="text" class="inline-input" id="vocabCreed2" data-field="vocabCreed2" placeholder="principles">
-                        <span>people follow."</span>
-                    </div>
-                </div>
-
-                <!-- 2. Code of Ethics -->
-                <div class="vocab-box">
-                    <div class="vocab-header">
-                        <span class="vocab-term">2. Code of Ethics</span>
-                        <button type="button" class="btn-hint" onclick="toggleHint('hint-2')">Show / Hide Hint</button>
-                    </div>
-                    <div class="hint-drawer" id="hint-2">
-                        <strong>Slide Definition:</strong> "Code of ethics is a set of <em>rules</em> that guide how people should <em>behave</em> in a particular profession or situation."
-                    </div>
-                    <div class="inline-sentence">
-                        <span>"A set of</span>
-                        <input type="text" class="inline-input" id="vocabEthics1" data-field="vocabEthics1" placeholder="rules">
-                        <span>that guide how people should</span>
-                        <input type="text" class="inline-input" id="vocabEthics2" data-field="vocabEthics2" placeholder="behave">
-                        <span>in a particular profession or situation."</span>
-                    </div>
-                </div>
-
-                <!-- 3. Dress Code -->
-                <div class="vocab-box">
-                    <div class="vocab-header">
-                        <span class="vocab-term">3. Dress Code</span>
-                        <button type="button" class="btn-hint" onclick="toggleHint('hint-3')">Show / Hide Hint</button>
-                    </div>
-                    <div class="hint-drawer" id="hint-3">
-                        <strong>Slide Definition:</strong> "Dress code is a set of rules about what <em>clothing</em> is acceptable to wear in a certain <em>place</em> or situation."
-                    </div>
-                    <div class="inline-sentence">
-                        <span>"A set of rules about what</span>
-                        <input type="text" class="inline-input" id="vocabDress1" data-field="vocabDress1" placeholder="clothing">
-                        <span>is acceptable to wear in a certain</span>
-                        <input type="text" class="inline-input" id="vocabDress2" data-field="vocabDress2" placeholder="place">
-                        <span>or situation."</span>
-                    </div>
-                </div>
-
-                <!-- 4. Occupation -->
-                <div class="vocab-box">
-                    <div class="vocab-header">
-                        <span class="vocab-term">4. Occupation</span>
-                        <button type="button" class="btn-hint" onclick="toggleHint('hint-4')">Show / Hide Hint</button>
-                    </div>
-                    <div class="hint-drawer" id="hint-4">
-                        <strong>Slide Definition:</strong> "Occupation is the <em>job</em> or <em>work</em> someone does to earn money or contribute to society."
-                    </div>
-                    <div class="inline-sentence">
-                        <span>"The</span>
-                        <input type="text" class="inline-input" id="vocabOcc1" data-field="vocabOcc1" placeholder="job or work">
-                        <span>someone does to earn money or contribute to society."</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== STEP 3: FBLA RESEARCH ==================== -->
-        <section class="step-panel" id="panel-3">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Part 2 of 4</span>
-                        <h2 class="card-title">FBLA Research</h2>
-                        <p class="card-subtitle">Use the research guides below and <a href="https://www.fbla.org" target="_blank" rel="noopener noreferrer">fbla.org</a> (opens in a new tab) to answer each question.</p>
-                    </div>
-                </div>
-
-                <!-- Q1: Acronym -->
-                <div class="field-group">
-                    <label class="field-label">1. What does FBLA stand for?</label>
-                    <div class="grid-4">
-                        <div class="acronym-item">
-                            <span class="acronym-letter">F</span>
-                            <input type="text" id="acronymF" data-field="acronymF" placeholder="Future">
-                        </div>
-                        <div class="acronym-item">
-                            <span class="acronym-letter">B</span>
-                            <input type="text" id="acronymB" data-field="acronymB" placeholder="Business">
-                        </div>
-                        <div class="acronym-item">
-                            <span class="acronym-letter">L</span>
-                            <input type="text" id="acronymL" data-field="acronymL" placeholder="Leaders of">
-                        </div>
-                        <div class="acronym-item">
-                            <span class="acronym-letter">A</span>
-                            <input type="text" id="acronymA" data-field="acronymA" placeholder="America">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q2: History -->
-                <div class="field-group">
-                    <label class="field-label" for="fblaHistory">2. History: How and when did FBLA begin?</label>
-                    <div class="research-tip">
-                        <strong>What to Research:</strong> Visit <a href="https://www.fbla.org/about/" target="_blank" rel="noopener noreferrer">fbla.org/about</a> or search <em>"FBLA history Hamden Forkner"</em>. Include: <strong>(1)</strong> the year founded (1937 concept / 1942 first chapter), <strong>(2)</strong> who started it (Hamden L. Forkner), and <strong>(3)</strong> where (Columbia University, NY &amp; Johnson City, TN).
-                    </div>
-                    <textarea id="fblaHistory" data-field="fblaHistory" rows="3" placeholder="Write 2-3 complete sentences explaining who started FBLA, when it began, and where..."></textarea>
-                </div>
-
-                <!-- Q3: Mission -->
-                <div class="field-group">
-                    <label class="field-label" for="fblaMission">3. Mission / Purpose: What is the main goal of FBLA?</label>
-                    <div class="research-tip">
-                        <strong>What to Research:</strong> Read the FBLA Mission Statement on <a href="https://www.fbla.org/about/" target="_blank" rel="noopener noreferrer">fbla.org/about</a>. Explain how FBLA prepares students for careers in business and leadership.
-                    </div>
-                    <textarea id="fblaMission" data-field="fblaMission" rows="3" placeholder="Explain FBLA's main purpose or mission in your own words..."></textarea>
-                </div>
-
-                <!-- Q4: Official Dress Code -->
-                <div class="field-group">
-                    <label class="field-label">4. Official Dress Code</label>
-                    <div class="research-tip">
-                        <strong>What to Research:</strong> Search <em>"FBLA official dress code"</em>. List <strong>3 items</strong> that are required or allowed at FBLA conferences, and <strong>2 items</strong> that are not allowed.
-                    </div>
-                    <div class="grid-2">
-                        <div class="dress-allowed">
-                            <h4>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                Allowed / Required Attire (List 3)
-                            </h4>
-                            <div class="stack-inputs">
-                                <input type="text" id="dressAllowed1" data-field="dressAllowed1" placeholder="1. e.g., Business suit or blazer">
-                                <input type="text" id="dressAllowed2" data-field="dressAllowed2" placeholder="2. e.g., Collared dress shirt or blouse">
-                                <input type="text" id="dressAllowed3" data-field="dressAllowed3" placeholder="3. e.g., Dress slacks or knee-length skirt">
-                            </div>
-                        </div>
-
-                        <div class="dress-denied">
-                            <h4>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                Not Allowed Attire (List 2)
-                            </h4>
-                            <div class="stack-inputs">
-                                <input type="text" id="dressNotAllowed1" data-field="dressNotAllowed1" placeholder="1. e.g., Jeans or denim">
-                                <input type="text" id="dressNotAllowed2" data-field="dressNotAllowed2" placeholder="2. e.g., Sneakers, flip-flops, or hoodies">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Q5: Creed & Code of Ethics -->
-                <div class="field-group">
-                    <label class="field-label">5. FBLA Creed &amp; Code of Ethics</label>
-                    <div class="research-tip">
-                        <strong>What to Research:</strong> Search <em>"FBLA Creed and Code of Ethics"</em> online. Pick <strong>3 bullet points</strong> from either document that matter most to you and explain why in plain English.
-                    </div>
-                    <div class="table-wrap">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 42px; text-align: center;">#</th>
-                                    <th>Creed or Code of Ethics Bullet Point</th>
-                                    <th>Why It Matters to Me (In Plain English)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="num-col">1</td>
-                                    <td><textarea id="creedBullet1" data-field="creedBullet1" rows="2" placeholder="Type or paste bullet point #1..."></textarea></td>
-                                    <td><textarea id="creedWhy1" data-field="creedWhy1" rows="2" placeholder="Explain in your own words why this matters..."></textarea></td>
-                                </tr>
-                                <tr>
-                                    <td class="num-col">2</td>
-                                    <td><textarea id="creedBullet2" data-field="creedBullet2" rows="2" placeholder="Type or paste bullet point #2..."></textarea></td>
-                                    <td><textarea id="creedWhy2" data-field="creedWhy2" rows="2" placeholder="Explain in your own words why this matters..."></textarea></td>
-                                </tr>
-                                <tr>
-                                    <td class="num-col">3</td>
-                                    <td><textarea id="creedBullet3" data-field="creedBullet3" rows="2" placeholder="Type or paste bullet point #3..."></textarea></td>
-                                    <td><textarea id="creedWhy3" data-field="creedWhy3" rows="2" placeholder="Explain in your own words why this matters..."></textarea></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== STEP 4: MY BUSINESS HERO ==================== -->
-        <section class="step-panel" id="panel-4">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Part 3 of 4</span>
-                        <h2 class="card-title">My Business Hero</h2>
-                        <p class="card-subtitle">Pick an entrepreneur, CEO, creator, or local business owner you respect and research their story.</p>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="field-group">
-                        <label class="field-label" for="heroName">Name of Business Hero</label>
-                        <input type="text" id="heroName" data-field="heroName" placeholder="e.g., Whitney Wolfe Herd, Truett Cathy, or a local owner">
-                    </div>
-                    <div class="field-group">
-                        <label class="field-label" for="heroBusiness">Name of Business / Brand</label>
-                        <input type="text" id="heroBusiness" data-field="heroBusiness" placeholder="e.g., Bumble, Chick-fil-A, or local business name">
-                    </div>
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label" for="heroProduct">What do they sell or do? <span class="sub-hint">(Explain their product or service)</span></label>
-                    <textarea id="heroProduct" data-field="heroProduct" rows="2" placeholder="Describe the products, services, or content their business provides..."></textarea>
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label" for="heroBio">Quick Biography <span class="sub-hint">(Where are they from? How did they get started? 2–3 sentences)</span></label>
-                    <textarea id="heroBio" data-field="heroBio" rows="3" placeholder="Write 2-3 complete sentences about where they are from and how they launched their business..."></textarea>
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label" for="heroConnection">The FBLA Connection <span class="sub-hint">(Which part of FBLA's mission, creed, or code of ethics does this person show in their work? Give a specific example)</span></label>
-                    <textarea id="heroConnection" data-field="heroConnection" rows="3" placeholder="Explain how this leader demonstrates FBLA values such as leadership, integrity, community service, or innovation..."></textarea>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== STEP 5: SELF-REFLECTION & PDF EXPORT ==================== -->
-        <section class="step-panel" id="panel-5">
-            <div class="card">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Part 4 of 4</span>
-                        <h2 class="card-title">Self-Reflection</h2>
-                        <p class="card-subtitle">How could joining FBLA help you with your future job or career goals? Answer in <strong>2–3 complete sentences</strong>.</p>
-                    </div>
-                </div>
-
-                <div class="starter-bar">
-                    <span><strong>Need help starting?</strong> Use the sentence starter to begin your response.</span>
-                    <button type="button" class="btn btn-navy" onclick="insertSentenceStarter()">Insert Sentence Starter</button>
-                </div>
-
-                <div class="field-group">
-                    <textarea id="selfReflection" data-field="selfReflection" rows="4" placeholder="In the future, I am interested in an occupation in __________. Joining FBLA could help me reach this goal because..."></textarea>
-                </div>
-            </div>
-
-            <!-- Export & Checklist Card -->
-            <div class="card" style="border: 2px solid var(--fbla-navy);">
-                <div class="card-header">
-                    <div>
-                        <span class="part-tag">Final Step</span>
-                        <h2 class="card-title">Review &amp; Save PDF for Canvas</h2>
-                        <p class="card-subtitle">Check your completion status below, then click <strong>Save / Print as PDF</strong>.</p>
-                    </div>
-                    <button type="button" class="btn btn-gold" onclick="exportToPDF()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                            <rect x="6" y="14" width="12" height="8"></rect>
-                        </svg>
-                        Save / Print as PDF
-                    </button>
-                </div>
-
-                <div class="callout-gold">
-                    <strong>Chromebook Instructions:</strong> When the print window opens, make sure <strong>Destination</strong> is set to <strong>Save as PDF</strong>, click <strong>Save</strong> to store the file in your Chromebook Downloads folder, and upload it to your Canvas assignment.
-                </div>
-
-                <h3 style="margin: 14px 0 6px 0; font-size: 14px; color: var(--fbla-navy);">Completion Checklist (Click any item to jump to that step):</h3>
-                <div class="checklist-grid" id="completionChecklist"></div>
-            </div>
-        </section>
-
-        <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-        <div class="nav-footer">
-            <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeStep(-1)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-                Previous Step
-            </button>
-
-            <button type="button" class="btn btn-navy" id="nextBtn" onclick="changeStep(1)">
-                Next Step
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
-        </div>
-
-    </main>
-
-    <!-- ==================== CUSTOM RESET CONFIRMATION MODAL ==================== -->
-    <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-        <div class="modal-box">
-            <h3 class="modal-title" id="resetModalTitle">Clear Form &amp; Reset All Answers?</h3>
-            <p class="modal-body">This will erase everything you have typed so far on this Chromebook. If you already finished, make sure you saved your PDF first.</p>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-secondary" onclick="closeResetModal()">Cancel</button>
-                <button type="button" class="btn btn-danger" onclick="confirmReset()">Yes, Clear Everything</button>
-            </div>
-        </div>
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <p class="header-badge">Career &amp; Technology Education &bull; Guided Notes</p>
+        <h1 class="header-title">What is FBLA? Interactive Packet</h1>
+      </div>
+      <div class="save-status" id="saveStatus">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Auto-saved locally</span>
+      </div>
     </div>
+  </header>
 
-    <!-- ==================== PRINT-ONLY WORKSHEET REPORT ==================== -->
-    <div id="printReport"></div>
+  <!-- Main Interactive App -->
+  <main class="main-container">
 
-    <script>
-        /* =========================================================================
-           1. CONFIGURATION & NAMESPACED LOCALSTORAGE (ISOLATED PER UNIT)
-           ========================================================================= */
-        const STORAGE_KEY = 'fbla_guided_notes_v2_data';
-        const TOTAL_STEPS = 5;
-        let currentStep = 1;
+    <!-- Stepper Navigation -->
+    <nav class="stepper" aria-label="Assignment Steps">
+      <button type="button" class="step-btn active" onclick="goToStep(1)" id="tab-1">
+        <span class="step-num">Step 1</span>
+        <span class="step-label">Student Info</span>
+      </button>
+      <button type="button" class="step-btn" onclick="goToStep(2)" id="tab-2">
+        <span class="step-num">Step 2</span>
+        <span class="step-label">Vocabulary</span>
+      </button>
+      <button type="button" class="step-btn" onclick="goToStep(3)" id="tab-3">
+        <span class="step-num">Step 3</span>
+        <span class="step-label">FBLA Research</span>
+      </button>
+      <button type="button" class="step-btn" onclick="goToStep(4)" id="tab-4">
+        <span class="step-num">Step 4</span>
+        <span class="step-label">Business Hero</span>
+      </button>
+      <button type="button" class="step-btn" onclick="goToStep(5)" id="tab-5">
+        <span class="step-num">Step 5</span>
+        <span class="step-label">Judge Game</span>
+      </button>
+      <button type="button" class="step-btn" onclick="goToStep(6)" id="tab-6">
+        <span class="step-num">Step 6</span>
+        <span class="step-label">Reflection &amp; PDF</span>
+      </button>
+    </nav>
 
-        const STEP_LABELS = {
-            1: 'Step 1 of 5: Student Information',
-            2: 'Step 2 of 5: Key Vocabulary',
-            3: 'Step 3 of 5: FBLA Research',
-            4: 'Step 4 of 5: My Business Hero',
-            5: 'Step 5 of 5: Self-Reflection & Export PDF'
-        };
+    <!-- STEP 1: STUDENT INFO -->
+    <section class="card active" id="step-1">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Student Information
+      </h2>
+      <p class="card-subtitle">Enter your name and class period before starting. Your progress saves automatically on this Chromebook.</p>
 
-        /* =========================================================================
-           2. INITIALIZATION & AUTO-SAVE
-           ========================================================================= */
-        document.addEventListener('DOMContentLoaded', () => {
-            loadFromStorage();
-            ensureDefaultDate();
-            bindInputListeners();
-            renderStep();
-        });
+      <div class="callout">
+        <strong>Today&rsquo;s Goal:</strong> Understand what Future Business Leaders of America (FBLA) is, research how it operates, connect its principles to a real-world business leader, test your knowledge as a Conference Judge, and reflect on your future career.
+      </div>
 
-        function ensureDefaultDate() {
-            const dateEl = document.getElementById('assignmentDate');
-            if (!dateEl.value) {
-                const now = new Date();
-                const yyyy = now.getFullYear();
-                const mm = String(now.getMonth() + 1).padStart(2, '0');
-                const dd = String(now.getDate()).padStart(2, '0');
-                dateEl.value = `${yyyy}-${mm}-${dd}`;
-                saveToStorage();
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="studentName">First and Last Name <span class="req">*</span></label>
+          <input type="text" id="studentName" placeholder="e.g., Jordan Taylor" oninput="saveData()" />
+        </div>
+
+        <div class="form-group">
+          <label for="classPeriod">Class Period <span class="req">*</span></label>
+          <select id="classPeriod" onchange="saveData()">
+            <option value="" disabled selected>Select Period...</option>
+            <option value="7A">7A</option>
+            <option value="7B">7B</option>
+            <option value="6A">6A</option>
+            <option value="6B">6B</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="reset-link" onclick="clearAllData()">Clear saved answers</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(2)">Next: Key Vocabulary &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: KEY VOCABULARY -->
+    <section class="card" id="step-2">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        Part 1: Key Vocabulary
+      </h2>
+      <p class="card-subtitle">Use the <em>What is FBLA?</em> presentation slides in Canvas to complete each definition. Click <strong>Need a Hint?</strong> if you get stuck.</p>
+
+      <div class="vocab-row">
+        <div class="vocab-header">
+          <label for="vocabCreed" style="margin:0;">1. Creed <span class="req">*</span></label>
+          <button type="button" class="hint-btn" onclick="toggleHint('hint1')">Need a Hint?</button>
+        </div>
+        <div class="hint-box" id="hint1">Slide Clue: A <strong>belief</strong> statement or set of <strong>principles</strong> people follow.</div>
+        <input type="text" id="vocabCreed" placeholder="A _______ statement or set of _______ people follow." oninput="saveData()" />
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-header">
+          <label for="vocabEthics" style="margin:0;">2. Code of Ethics <span class="req">*</span></label>
+          <button type="button" class="hint-btn" onclick="toggleHint('hint2')">Need a Hint?</button>
+        </div>
+        <div class="hint-box" id="hint2">Slide Clue: A set of <strong>rules</strong> that guide how people should <strong>behave</strong> in a particular profession or situation.</div>
+        <input type="text" id="vocabEthics" placeholder="A set of _______ that guide how people should _______ in a particular profession or situation." oninput="saveData()" />
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-header">
+          <label for="vocabDress" style="margin:0;">3. Dress Code <span class="req">*</span></label>
+          <button type="button" class="hint-btn" onclick="toggleHint('hint3')">Need a Hint?</button>
+        </div>
+        <div class="hint-box" id="hint3">Slide Clue: A set of rules about what <strong>clothing</strong> is acceptable to wear in a certain <strong>place</strong> or situation.</div>
+        <input type="text" id="vocabDress" placeholder="A set of rules about what _______ is acceptable to wear in a certain _______ or situation." oninput="saveData()" />
+      </div>
+
+      <div class="vocab-row">
+        <div class="vocab-header">
+          <label for="vocabOccupation" style="margin:0;">4. Occupation <span class="req">*</span></label>
+          <button type="button" class="hint-btn" onclick="toggleHint('hint4')">Need a Hint?</button>
+        </div>
+        <div class="hint-box" id="hint4">Slide Clue: The <strong>job</strong> or <strong>work</strong> someone does to earn money or contribute to society.</div>
+        <input type="text" id="vocabOccupation" placeholder="The _______ or _______ someone does to earn money or contribute to society." oninput="saveData()" />
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(1)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(3)">Next: FBLA Research &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: FBLA RESEARCH -->
+    <section class="card" id="step-3">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        Part 2: FBLA Research
+      </h2>
+      <p class="card-subtitle">Use the official FBLA links (or your class presentation slides if external websites are restricted) to answer all 5 questions.</p>
+
+      <div class="callout callout-gold">
+        <strong>Approved Research Links (Opens in New Tab):</strong>
+        <div class="resource-links">
+          <a href="https://www.fbla.org/about/" target="_blank" rel="noopener noreferrer" class="resource-link">FBLA History &amp; Mission &nearr;</a>
+          <a href="https://www.fbla.org/dress-code/" target="_blank" rel="noopener noreferrer" class="resource-link">Official Dress Code &nearr;</a>
+          <a href="https://www.fbla.org/about/creed-code-of-ethics/" target="_blank" rel="noopener noreferrer" class="resource-link">Creed &amp; Code of Ethics &nearr;</a>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fblaAcronym">1. What does FBLA stand for? <span class="req">*</span></label>
+        <input type="text" id="fblaAcronym" placeholder="F_______ B_______ L_______ of A_______" oninput="saveData()" />
+      </div>
+
+      <div class="form-group">
+        <label for="fblaHistory">2. History: How and when did FBLA begin? <span class="req">*</span></label>
+        <p class="hint-text">Include the year founded, who started it (Dr. Hamden L. Forkner), and where the first chapter was chartered.</p>
+        <textarea id="fblaHistory" placeholder="Write 2–3 sentences explaining when, where, and who founded FBLA..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="fblaMission">3. Mission / Purpose: What is the main goal of FBLA? <span class="req">*</span></label>
+        <textarea id="fblaMission" placeholder="Summarize FBLA's mission in your own words..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>4. Official Dress Code <span class="req">*</span></label>
+        <p class="hint-text">List 3 items that ARE allowed/required and 2 items that are NOT allowed at FBLA conferences.</p>
+        <div class="grid-2">
+          <div>
+            <label for="dressAllowed" style="font-size:13px; color:var(--green-700);">Allowed / Required Attire (List 3)</label>
+            <textarea id="dressAllowed" placeholder="1. &#10;2. &#10;3. " oninput="saveData()"></textarea>
+          </div>
+          <div>
+            <label for="dressNotAllowed" style="font-size:13px; color:var(--red-700);">Not Allowed Attire (List 2)</label>
+            <textarea id="dressNotAllowed" placeholder="1. &#10;2. " oninput="saveData()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>5. FBLA Creed &amp; Code of Ethics <span class="req">*</span></label>
+        <p class="hint-text">Pick 3 bullet points from the FBLA Creed or Code of Ethics that matter most to you and explain WHY in plain English.</p>
+
+        <div class="creed-item">
+          <label for="creedBullet1" style="font-size:13px;">Choice #1 — Creed or Code of Ethics Bullet Point</label>
+          <input type="text" id="creedBullet1" placeholder="Paste or summarize bullet point #1..." oninput="saveData()" style="margin-bottom:8px;" />
+          <input type="text" id="creedWhy1" placeholder="Why it matters to me (in plain English)..." oninput="saveData()" />
+        </div>
+
+        <div class="creed-item">
+          <label for="creedBullet2" style="font-size:13px;">Choice #2 — Creed or Code of Ethics Bullet Point</label>
+          <input type="text" id="creedBullet2" placeholder="Paste or summarize bullet point #2..." oninput="saveData()" style="margin-bottom:8px;" />
+          <input type="text" id="creedWhy2" placeholder="Why it matters to me (in plain English)..." oninput="saveData()" />
+        </div>
+
+        <div class="creed-item">
+          <label for="creedBullet3" style="font-size:13px;">Choice #3 — Creed or Code of Ethics Bullet Point</label>
+          <input type="text" id="creedBullet3" placeholder="Paste or summarize bullet point #3..." oninput="saveData()" style="margin-bottom:8px;" />
+          <input type="text" id="creedWhy3" placeholder="Why it matters to me (in plain English)..." oninput="saveData()" />
+        </div>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(2)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(4)">Next: My Business Hero &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: MY BUSINESS HERO -->
+    <section class="card" id="step-4">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        Part 3: My Business Hero
+      </h2>
+      <p class="card-subtitle">Pick an entrepreneur, CEO, creator, or local business owner you respect and connect their work to FBLA.</p>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="heroName">Name of Business Hero <span class="req">*</span></label>
+          <input type="text" id="heroName" placeholder="e.g., Cathy Hughes, Mark Cuban, local owner..." oninput="saveData()" />
+        </div>
+
+        <div class="form-group">
+          <label for="heroBusiness">Name of Business / Brand <span class="req">*</span></label>
+          <input type="text" id="heroBusiness" placeholder="e.g., Urban One, Nike, Chick-fil-A..." oninput="saveData()" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="heroProduct">What do they sell or do? <span class="req">*</span></label>
+        <p class="hint-text">Explain their main product, service, or industry.</p>
+        <textarea id="heroProduct" placeholder="Describe what their company makes or provides to customers..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="heroBio">Quick Biography (2&ndash;3 complete sentences) <span class="req">*</span></label>
+        <p class="hint-text">Where are they from? How did they get started?</p>
+        <textarea id="heroBio" placeholder="Write 2–3 complete sentences about their background and how they started..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="heroConnection">The FBLA Connection (2&ndash;3 complete sentences) <span class="req">*</span></label>
+        <p class="hint-text">Which part of FBLA&rsquo;s mission, creed, or code of ethics does this person show in their work? Give a specific example.</p>
+        <textarea id="heroConnection" placeholder="Explain how this leader demonstrates an FBLA principle with a real example..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(3)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(5)">Next: FBLA Judge Challenge &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: FBLA MINI-GAME -->
+    <section class="card" id="step-5">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <circle cx="15" cy="11" r="1"></circle>
+          <circle cx="18" cy="13" r="1"></circle>
+        </svg>
+        Part 4: FBLA Conference Judge Challenge
+      </h2>
+      <p class="card-subtitle">Put your FBLA research to the test! Judge 8 real conference scenarios on Dress Code and Code of Ethics rules. Your score is added to your final PDF.</p>
+
+      <div class="game-hud">
+        <div class="hud-stat">Question: <span class="hud-val" id="hudProgress">1 / 8</span></div>
+        <div class="hud-stat">Score: <span class="hud-val" id="hudScore">0</span></div>
+        <div class="hud-stat">Streak: <span class="hud-val" id="hudStreak">0 &#128293;</span></div>
+        <div class="hud-stat">Rank: <span class="hud-val" id="hudRank">Rookie Member</span></div>
+      </div>
+
+      <div id="gamePlayArea">
+        <div class="scenario-card">
+          <span class="scenario-tag" id="scenarioCategory">Dress Code Check</span>
+          <p class="scenario-prompt" id="scenarioText">Loading scenario...</p>
+          <div class="game-choices" id="gameChoices"></div>
+          <div class="feedback-banner" id="gameFeedback"></div>
+        </div>
+        <div style="text-align:right;">
+          <button type="button" class="btn btn-primary" id="nextScenarioBtn" style="display:none;" onclick="nextScenario()">Next Scenario &rarr;</button>
+        </div>
+      </div>
+
+      <div class="game-complete-box" id="gameCompleteBox">
+        <h3 style="margin:0 0 8px 0; color:var(--fbla-navy); font-size:20px;">Challenge Complete!</h3>
+        <p style="margin:0 0 12px 0; font-size:15px;">
+          Final Score: <strong id="finalGameScore">0 / 8</strong> &bull; Judge Rank: <strong id="finalGameRank">Rookie Member</strong>
+        </p>
+        <p style="margin:0 0 16px 0; font-size:13px; color:var(--slate-600);">
+          Your score has been saved to your Guided Notes PDF. Continue to Step 6 to complete your final reflection and download your PDF!
+        </p>
+        <button type="button" class="btn btn-secondary" onclick="restartGame()">Play Again for a Higher Score</button>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(4)">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" onclick="goToStep(6)">Next: Self-Reflection &amp; PDF &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STEP 6: SELF-REFLECTION & SAVE PDF -->
+    <section class="card" id="step-6">
+      <h2 class="card-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        Part 5: Self-Reflection &amp; Save as PDF
+      </h2>
+      <p class="card-subtitle">Answer the final reflection question in 2&ndash;3 complete sentences, then save your completed packet as a PDF to submit on Canvas.</p>
+
+      <div class="form-group">
+        <label for="reflectionText">How could joining FBLA help you with your future job or career goals? <span class="req">*</span></label>
+        <p class="hint-text">Answer in 2&ndash;3 complete sentences. Click the button below to insert the sentence starter if helpful.</p>
+        <button type="button" class="starter-btn" onclick="insertStarter()">+ Insert Sentence Starter</button>
+        <textarea id="reflectionText" style="min-height:110px;" placeholder="In the future, I am interested in an occupation in __________. Joining FBLA could help me reach this goal because..." oninput="saveData()"></textarea>
+      </div>
+
+      <div class="callout callout-gold">
+        <strong>How to Save &amp; Submit on Your Chromebook:</strong>
+        <ol style="margin:8px 0 0 0; padding-left:20px; font-size:14px;">
+          <li>Click <strong>Save / Print as PDF</strong> below.</li>
+          <li>In the print window that pops up, make sure <strong>Destination</strong> is set to <strong>Save as PDF</strong>.</li>
+          <li>Click <strong>Save</strong>, name your file (e.g., <code>YourName_FBLA_Notes.pdf</code>), and upload it to your Canvas assignment.</li>
+        </ol>
+      </div>
+
+      <div class="nav-footer">
+        <button type="button" class="btn btn-secondary" onclick="goToStep(5)">&larr; Previous</button>
+        <button type="button" class="btn btn-gold" onclick="generatePDF()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Save / Print as PDF
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Printable Report Container (Only renders when printing/saving as PDF) -->
+  <div id="printReport"></div>
+
+  <script>
+    const STORAGE_KEY = 'fbla_guided_notes_v3_patched';
+
+    const GAME_SCENARIOS = [
+      {
+        category: 'Round 1: Dress Code Door Check',
+        prompt: 'A student arrives at the FBLA State Leadership Conference wearing a navy blazer, white collared dress shirt, tie, dress slacks, and black dress shoes.',
+        options: ['APPROVED — Meets FBLA Dress Code', 'DISQUALIFIED — Dress Code Violation'],
+        correctIndex: 0,
+        explanation: 'Correct! A business suit or blazer with collared shirt, tie, dress slacks, and dress shoes is official FBLA attire.'
+      },
+      {
+        category: 'Round 1: Dress Code Door Check',
+        prompt: 'A competitor walks up to their presentation room wearing a nice FBLA polo shirt, dark blue jeans, and clean white Air Force 1 sneakers.',
+        options: ['APPROVED — Meets FBLA Dress Code', 'DISQUALIFIED — Dress Code Violation'],
+        correctIndex: 1,
+        explanation: 'Violation! Denim/jeans and athletic sneakers are strictly prohibited at FBLA competitive events, even if they are clean.'
+      },
+      {
+        category: 'Round 1: Dress Code Door Check',
+        prompt: 'A student is wearing a knee-length business dress, a tailored jacket, and closed-toe dress flats.',
+        options: ['APPROVED — Meets FBLA Dress Code', 'DISQUALIFIED — Dress Code Violation'],
+        correctIndex: 0,
+        explanation: 'Approved! Business dresses/skirts of appropriate length with a blazer/jacket and closed-toe dress shoes meet official guidelines.'
+      },
+      {
+        category: 'Round 1: Dress Code Door Check',
+        prompt: 'A member enters the general session wearing dress slacks, a button-down shirt, and flip-flops because their dress shoes hurt.',
+        options: ['APPROVED — Meets FBLA Dress Code', 'DISQUALIFIED — Dress Code Violation'],
+        correctIndex: 1,
+        explanation: 'Violation! Flip-flops, sandals, and Crocs are never permitted under the FBLA Official Dress Code.'
+      },
+      {
+        category: 'Round 2: Ethics & Leadership Scenarios',
+        prompt: 'Your team is building a presentation for an FBLA event and finds a great chart online. Your teammate wants to delete the author’s name so judges think your team made it.',
+        options: ['Allow it — judges will never notice', 'Refuse — cite the source to follow the Code of Ethics'],
+        correctIndex: 1,
+        explanation: 'Spot on! The FBLA Code of Ethics requires honesty, integrity, and respecting intellectual property.'
+      },
+      {
+        category: 'Round 2: Ethics & Leadership Scenarios',
+        prompt: 'During a chapter fundraiser, you notice $20 extra in the cash box that wasn’t recorded on the tally sheet.',
+        options: ['Report and turn in the $20 to your FBLA adviser', 'Keep the $20 as a tip for working the table'],
+        correctIndex: 0,
+        explanation: 'Correct! Demonstrating trustworthiness and accountability with chapter funds is a core FBLA principle.'
+      },
+      {
+        category: 'Round 2: Ethics & Leadership Scenarios',
+        prompt: 'A newer 6th-grade member is nervous about speaking at their first FBLA meeting and asks you for help practicing.',
+        options: ['Tell them to figure it out on their own', 'Coach them through their speech and encourage them'],
+        correctIndex: 1,
+        explanation: 'Great leadership! The FBLA Creed emphasizes cooperating with others and helping fellow members develop confidence.'
+      },
+      {
+        category: 'Round 2: Ethics & Leadership Scenarios',
+        prompt: 'Another school’s team drops their printed speaker notes in the hallway right before competing against you.',
+        options: ['Return the notes to them immediately before their round', 'Hide the notes so your team has a better chance of winning'],
+        correctIndex: 0,
+        explanation: 'True sportsmanship and ethical conduct! FBLA members compete fairly and uphold high moral standards.'
+      }
+    ];
+
+    let gameState = {
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      lastSelectedIndex: null,
+      completed: false
+    };
+
+    const TEXT_FIELDS = [
+      'studentName', 'classPeriod',
+      'vocabCreed', 'vocabEthics', 'vocabDress', 'vocabOccupation',
+      'fblaAcronym', 'fblaHistory', 'fblaMission', 'dressAllowed', 'dressNotAllowed',
+      'creedBullet1', 'creedWhy1', 'creedBullet2', 'creedWhy2', 'creedBullet3', 'creedWhy3',
+      'heroName', 'heroBusiness', 'heroProduct', 'heroBio', 'heroConnection',
+      'reflectionText'
+    ];
+
+    function goToStep(stepNum) {
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById('step-' + i).classList.remove('active');
+        document.getElementById('tab-' + i).classList.remove('active');
+      }
+      document.getElementById('step-' + stepNum).classList.add('active');
+      document.getElementById('tab-' + stepNum).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(hintId) {
+      const el = document.getElementById(hintId);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function insertStarter() {
+      const box = document.getElementById('reflectionText');
+      const starter = 'In the future, I am interested in an occupation in __________. Joining FBLA could help me reach this goal because ';
+      if (!box.value.trim()) {
+        box.value = starter;
+      } else if (!box.value.includes('In the future, I am interested')) {
+        box.value = starter + box.value;
+      }
+      box.focus();
+      saveData();
+    }
+
+    function getRank(score) {
+      if (score >= 7) return 'National FBLA Judge';
+      if (score >= 5) return 'State Officer';
+      if (score >= 3) return 'Chapter Leader';
+      return 'Rookie Member';
+    }
+
+    function applyAnsweredUI(current, selectedIndex) {
+      const buttons = document.querySelectorAll('#gameChoices .choice-btn');
+      const fb = document.getElementById('gameFeedback');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === current.correctIndex) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      if (selectedIndex === current.correctIndex) {
+        fb.className = 'feedback-banner pass';
+        fb.textContent = current.explanation;
+      } else {
+        fb.className = 'feedback-banner fail';
+        fb.textContent = 'Not quite! ' + current.explanation;
+      }
+
+      const nextBtn = document.getElementById('nextScenarioBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (gameState.currentIndex === GAME_SCENARIOS.length - 1)
+        ? 'Finish Challenge & See Rank →'
+        : 'Next Scenario →';
+    }
+
+    function renderScenario() {
+      const playArea = document.getElementById('gamePlayArea');
+      const completeBox = document.getElementById('gameCompleteBox');
+
+      document.getElementById('hudScore').textContent = gameState.score;
+      document.getElementById('hudStreak').innerHTML = gameState.streak + ' &#128293;';
+      document.getElementById('hudRank').textContent = getRank(gameState.score);
+
+      if (gameState.completed || gameState.currentIndex >= GAME_SCENARIOS.length) {
+        playArea.style.display = 'none';
+        completeBox.style.display = 'block';
+        document.getElementById('hudProgress').textContent = '8 / 8';
+        document.getElementById('finalGameScore').textContent = gameState.score + ' / ' + GAME_SCENARIOS.length;
+        document.getElementById('finalGameRank').textContent = getRank(gameState.score);
+        return;
+      }
+
+      playArea.style.display = 'block';
+      completeBox.style.display = 'none';
+
+      const current = GAME_SCENARIOS[gameState.currentIndex];
+      document.getElementById('hudProgress').textContent = (gameState.currentIndex + 1) + ' / ' + GAME_SCENARIOS.length;
+      document.getElementById('scenarioCategory').textContent = current.category;
+      document.getElementById('scenarioText').textContent = current.prompt;
+
+      const choicesDiv = document.getElementById('gameChoices');
+      choicesDiv.innerHTML = '';
+      current.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.textContent = optText;
+        btn.onclick = () => handleAnswer(idx);
+        choicesDiv.appendChild(btn);
+      });
+
+      const fb = document.getElementById('gameFeedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = '';
+      document.getElementById('nextScenarioBtn').style.display = 'none';
+
+      // Restore locked answered state if page was refreshed mid-question
+      if (gameState.answered && gameState.lastSelectedIndex !== null) {
+        applyAnsweredUI(current, gameState.lastSelectedIndex);
+      }
+    }
+
+    function handleAnswer(selectedIndex) {
+      if (gameState.answered) return;
+      gameState.answered = true;
+      gameState.lastSelectedIndex = selectedIndex;
+
+      const current = GAME_SCENARIOS[gameState.currentIndex];
+
+      if (selectedIndex === current.correctIndex) {
+        gameState.score++;
+        gameState.streak++;
+      } else {
+        gameState.streak = 0;
+      }
+
+      document.getElementById('hudScore').textContent = gameState.score;
+      document.getElementById('hudStreak').innerHTML = gameState.streak + ' &#128293;';
+      document.getElementById('hudRank').textContent = getRank(gameState.score);
+
+      applyAnsweredUI(current, selectedIndex);
+      saveData();
+    }
+
+    function nextScenario() {
+      gameState.currentIndex++;
+      gameState.answered = false;
+      gameState.lastSelectedIndex = null;
+      if (gameState.currentIndex >= GAME_SCENARIOS.length) {
+        gameState.completed = true;
+      }
+      saveData();
+      renderScenario();
+    }
+
+    function restartGame() {
+      gameState = {
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        answered: false,
+        lastSelectedIndex: null,
+        completed: false
+      };
+      saveData();
+      renderScenario();
+    }
+
+    function saveData() {
+      const payload = { fields: {}, game: gameState };
+      TEXT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) payload.fields[id] = el.value;
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        const status = document.getElementById('saveStatus');
+        status.querySelector('span').textContent = 'Saved just now';
+      } catch (e) {
+        // Ignore storage quota errors in restricted modes
+      }
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const payload = JSON.parse(raw);
+        if (payload.fields) {
+          TEXT_FIELDS.forEach(id => {
+            const el = document.getElementById(id);
+            if (el && payload.fields[id] !== undefined) {
+              el.value = payload.fields[id];
             }
+          });
         }
-
-        function bindInputListeners() {
-            const fields = document.querySelectorAll('[data-field]');
-            fields.forEach(el => {
-                const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
-                el.addEventListener(evt, () => {
-                    saveToStorage();
-                    if (currentStep === 5) {
-                        renderChecklist();
-                    }
-                });
-            });
+        if (payload.game) {
+          gameState = Object.assign(gameState, payload.game);
         }
+      } catch (e) {
+        // Ignore parse errors
+      }
+    }
 
-        function collectData() {
-            const data = {};
-            document.querySelectorAll('[data-field]').forEach(el => {
-                data[el.getAttribute('data-field')] = el.value.trim();
-            });
-            return data;
-        }
+    function clearAllData() {
+      if (!confirm('Clear all your typed answers and reset the game on this device?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      TEXT_FIELDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      restartGame();
+      goToStep(1);
+    }
 
-        function saveToStorage() {
-            try {
-                const raw = {};
-                document.querySelectorAll('[data-field]').forEach(el => {
-                    raw[el.getAttribute('data-field')] = el.value;
-                });
-                raw._step = currentStep;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(raw));
+    function escapeHTML(str) {
+      if (!str || !str.trim()) return '<em>(Not answered)</em>';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\n/g, '<br>');
+    }
 
-                const statusEl = document.getElementById('saveStatusText');
-                statusEl.textContent = 'Saving...';
-                clearTimeout(window._saveIndicatorTimer);
-                window._saveIndicatorTimer = setTimeout(() => {
-                    statusEl.textContent = 'Saved Locally';
-                }, 350);
-            } catch (err) {
-                console.warn('LocalStorage unavailable:', err);
-            }
-        }
+    function generatePDF() {
+      const name = document.getElementById('studentName').value.trim();
+      const period = document.getElementById('classPeriod').value;
 
-        function loadFromStorage() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (!saved) return;
-                const parsed = JSON.parse(saved);
-                document.querySelectorAll('[data-field]').forEach(el => {
-                    const key = el.getAttribute('data-field');
-                    if (parsed[key] !== undefined) {
-                        el.value = parsed[key];
-                    }
-                });
-                if (parsed._step >= 1 && parsed._step <= TOTAL_STEPS) {
-                    currentStep = parsed._step;
-                }
-            } catch (err) {
-                console.warn('Could not restore saved state:', err);
-            }
-        }
+      if (!name || !period) {
+        alert('Please enter your First & Last Name and select your Class Period in Step 1 before saving your PDF.');
+        goToStep(1);
+        return;
+      }
 
-        /* =========================================================================
-           3. STEP NAVIGATION
-           ========================================================================= */
-        function changeStep(delta) {
-            const target = currentStep + delta;
-            if (target >= 1 && target <= TOTAL_STEPS) {
-                goToStep(target);
-            }
-        }
+      const today = new Date().toLocaleDateString();
+      const rank = getRank(gameState.score);
+      const gameSummary = gameState.completed
+        ? `${gameState.score} / ${GAME_SCENARIOS.length} (${rank})`
+        : `${gameState.score} / ${GAME_SCENARIOS.length} — In Progress (${rank})`;
 
-        function goToStep(step) {
-            currentStep = step;
-            saveToStorage();
-            renderStep();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+      const v = id => escapeHTML(document.getElementById(id).value);
 
-        function renderStep() {
-            for (let i = 1; i <= TOTAL_STEPS; i++) {
-                const panel = document.getElementById(`panel-${i}`);
-                const tab = document.getElementById(`tab-${i}`);
-                if (i === currentStep) {
-                    panel.classList.add('active');
-                    tab.classList.add('active');
-                } else {
-                    panel.classList.remove('active');
-                    tab.classList.remove('active');
-                }
-            }
+      const reportHTML = `
+        <div class="print-banner">
+          <div>
+            <h1>What is FBLA? Guided Notes Packet</h1>
+            <div style="font-size:9.5pt; color:#475569;">Career &amp; Technology Education &bull; Future Business Leaders of America</div>
+          </div>
+          <div style="text-align:right; font-size:10pt;">
+            <strong>Date:</strong> ${today}
+          </div>
+        </div>
 
-            const pct = Math.round((currentStep / TOTAL_STEPS) * 100);
-            document.getElementById('stepHeaderLabel').textContent = STEP_LABELS[currentStep];
-            document.getElementById('stepPctLabel').textContent = `${pct}%`;
-            document.getElementById('progressFill').style.width = `${pct}%`;
+        <div class="print-meta">
+          <strong>Student Name:</strong> ${escapeHTML(name)} &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>Class Period:</strong> ${escapeHTML(period)} &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>FBLA Judge Challenge Score:</strong> ${gameSummary}
+        </div>
 
-            document.getElementById('prevBtn').disabled = (currentStep === 1);
-            const nextBtn = document.getElementById('nextBtn');
-            if (currentStep === TOTAL_STEPS) {
-                nextBtn.style.display = 'none';
-                renderChecklist();
-            } else {
-                nextBtn.style.display = 'inline-flex';
-            }
-        }
+        <div class="print-section">
+          <h2>Part 1: Key Vocabulary</h2>
+          <table class="print-table">
+            <tr><th style="width:22%;">Term</th><th>Definition</th></tr>
+            <tr><td><strong>Creed</strong></td><td>${v('vocabCreed')}</td></tr>
+            <tr><td><strong>Code of Ethics</strong></td><td>${v('vocabEthics')}</td></tr>
+            <tr><td><strong>Dress Code</strong></td><td>${v('vocabDress')}</td></tr>
+            <tr><td><strong>Occupation</strong></td><td>${v('vocabOccupation')}</td></tr>
+          </table>
+        </div>
 
-        /* =========================================================================
-           4. INTERACTIVE HELPERS (VOCAB CHECK, HINTS, SENTENCE STARTER)
-           ========================================================================= */
-        function toggleHint(hintId) {
-            const el = document.getElementById(hintId);
-            el.classList.toggle('open');
-        }
+        <div class="print-section">
+          <h2>Part 2: FBLA Research</h2>
+          <div class="print-field"><span class="print-label">1. What does FBLA stand for?</span> ${v('fblaAcronym')}</div>
+          <div class="print-field"><span class="print-label">2. History:</span> ${v('fblaHistory')}</div>
+          <div class="print-field"><span class="print-label">3. Mission / Purpose:</span> ${v('fblaMission')}</div>
+          <table class="print-table">
+            <tr>
+              <th style="width:50%;">4A. Official Dress Code — Allowed / Required (3)</th>
+              <th style="width:50%;">4B. Official Dress Code — Not Allowed (2)</th>
+            </tr>
+            <tr>
+              <td>${v('dressAllowed')}</td>
+              <td>${v('dressNotAllowed')}</td>
+            </tr>
+          </table>
+          <table class="print-table">
+            <tr>
+              <th style="width:5%;">#</th>
+              <th style="width:45%;">5. Creed or Code of Ethics Bullet Point</th>
+              <th style="width:50%;">Why It Matters to Me (In Plain English)</th>
+            </tr>
+            <tr><td>1</td><td>${v('creedBullet1')}</td><td>${v('creedWhy1')}</td></tr>
+            <tr><td>2</td><td>${v('creedBullet2')}</td><td>${v('creedWhy2')}</td></tr>
+            <tr><td>3</td><td>${v('creedBullet3')}</td><td>${v('creedWhy3')}</td></tr>
+          </table>
+        </div>
 
-        function checkVocabulary() {
-            const d = collectData();
-            const results = [
-                {
-                    name: '1. Creed',
-                    pass: /belief|guid|statement/i.test(d.vocabCreed1) && /principl|value|belief/i.test(d.vocabCreed2)
-                },
-                {
-                    name: '2. Code of Ethics',
-                    pass: /rule|principl|standard/i.test(d.vocabEthics1) && /behav|act|conduct/i.test(d.vocabEthics2)
-                },
-                {
-                    name: '3. Dress Code',
-                    pass: /cloth|attire|apparel/i.test(d.vocabDress1) && /place|event|setting|location/i.test(d.vocabDress2)
-                },
-                {
-                    name: '4. Occupation',
-                    pass: /job|work|career|profession/i.test(d.vocabOcc1)
-                }
-            ];
+        <div class="print-section">
+          <h2>Part 3: My Business Hero</h2>
+          <div class="print-field">
+            <span class="print-label">Business Hero:</span> ${v('heroName')} &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="print-label">Business / Brand:</span> ${v('heroBusiness')}
+          </div>
+          <div class="print-field"><span class="print-label">Product or Service:</span> ${v('heroProduct')}</div>
+          <div class="print-field"><span class="print-label">Quick Biography:</span> ${v('heroBio')}</div>
+          <div class="print-field"><span class="print-label">The FBLA Connection:</span> ${v('heroConnection')}</div>
+        </div>
 
-            const passed = results.filter(r => r.pass).length;
-            const box = document.getElementById('vocabFeedback');
-            box.className = 'feedback-box show ' + (passed === 4 ? 'feedback-success' : 'feedback-warn');
+        <div class="print-section">
+          <h2>Part 4: Self-Reflection</h2>
+          <div class="print-field">${v('reflectionText')}</div>
+        </div>
+      `;
 
-            if (passed === 4) {
-                box.innerHTML = '<strong>4 / 4 Correct!</strong> All four vocabulary definitions match the class PowerPoint slides. Click <strong>Next Step</strong> to continue.';
-            } else {
-                const missed = results.filter(r => !r.pass).map(r => r.name).join(', ');
-                box.innerHTML = `<strong>${passed} / 4 Match Slide Keywords.</strong> Check: <em>${missed}</em> (click <strong>Show / Hide Hint</strong> on any term to compare with the PowerPoint definition).`;
-            }
-        }
+      document.getElementById('printReport').innerHTML = reportHTML;
+      const oldTitle = document.title;
+      document.title = name.replace(/\s+/g, '_') + '_What_is_FBLA_Notes';
+      window.print();
+      document.title = oldTitle;
+    }
 
-        function insertSentenceStarter() {
-            const area = document.getElementById('selfReflection');
-            const starter = 'In the future, I am interested in an occupation in __________. Joining FBLA could help me reach this goal because ';
-            if (!area.value.trim()) {
-                area.value = starter;
-            } else if (!area.value.includes('In the future, I am interested in an occupation in')) {
-                area.value = starter + '\n' + area.value;
-            }
-            area.focus();
-            saveToStorage();
-            renderChecklist();
-        }
-
-        /* =========================================================================
-           5. STEP 5 COMPLETION CHECKLIST & PRINT-TO-PDF GENERATOR
-           ========================================================================= */
-        function renderChecklist() {
-            const d = collectData();
-            const items = [
-                {
-                    step: 1,
-                    title: 'Step 1: Name & Period',
-                    done: Boolean(d.studentName && d.classPeriod)
-                },
-                {
-                    step: 2,
-                    title: 'Step 2: Key Vocabulary (4 Terms)',
-                    done: Boolean(d.vocabCreed1 && d.vocabCreed2 && d.vocabEthics1 && d.vocabEthics2 && d.vocabDress1 && d.vocabDress2 && d.vocabOcc1)
-                },
-                {
-                    step: 3,
-                    title: 'Step 3: FBLA Research & Tables',
-                    done: Boolean(d.acronymF && d.acronymB && d.acronymL && d.acronymA && d.fblaHistory && d.fblaMission && d.dressAllowed1 && d.dressNotAllowed1 && d.creedBullet1 && d.creedWhy1)
-                },
-                {
-                    step: 4,
-                    title: 'Step 4: My Business Hero',
-                    done: Boolean(d.heroName && d.heroBusiness && d.heroProduct && d.heroBio && d.heroConnection)
-                },
-                {
-                    step: 5,
-                    title: 'Step 5: Self-Reflection',
-                    done: Boolean(d.selfReflection && !d.selfReflection.includes('__________'))
-                }
-            ];
-
-            const container = document.getElementById('completionChecklist');
-            container.innerHTML = items.map(item => `
-                <div class="check-item ${item.done ? 'done' : 'incomplete'}" onclick="goToStep(${item.step})">
-                    <span>${item.title}</span>
-                    <span>${item.done ? '✓ Complete' : 'Incomplete →'}</span>
-                </div>
-            `).join('');
-        }
-
-        function esc(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function exportToPDF() {
-            const d = collectData();
-            const safeStudent = (d.studentName || 'Student').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const originalTitle = document.title;
-            document.title = `${safeStudent}_What_is_FBLA_Notes`;
-
-            const report = document.getElementById('printReport');
-            report.innerHTML = `
-                <div class="pr-banner">
-                    <div>
-                        <p class="pr-banner-sub">Career &amp; Technology Education • Guided Notes Packet</p>
-                        <h1 class="pr-banner-title">What is FBLA?</h1>
-                    </div>
-                    <div style="font-weight: 800; color: #002D72; font-size: 11pt;">FBLA</div>
-                </div>
-
-                <div class="pr-meta-bar">
-                    <div><strong>Name:</strong> ${esc(d.studentName || '________________________')}</div>
-                    <div><strong>Period:</strong> ${esc(d.classPeriod || '______')}</div>
-                    <div><strong>Date:</strong> ${esc(d.assignmentDate || '____________')}</div>
-                </div>
-
-                <div class="pr-section">
-                    <h2 class="pr-section-title">Part 1: Key Vocabulary</h2>
-                    <div class="pr-item"><strong>1. Creed:</strong> A <u>${esc(d.vocabCreed1 || '________')}</u> statement or set of <u>${esc(d.vocabCreed2 || '________')}</u> people follow.</div>
-                    <div class="pr-item"><strong>2. Code of Ethics:</strong> A set of <u>${esc(d.vocabEthics1 || '________')}</u> that guide how people should <u>${esc(d.vocabEthics2 || '________')}</u> in a particular profession or situation.</div>
-                    <div class="pr-item"><strong>3. Dress Code:</strong> A set of rules about what <u>${esc(d.vocabDress1 || '________')}</u> is acceptable to wear in a certain <u>${esc(d.vocabDress2 || '________')}</u> or situation.</div>
-                    <div class="pr-item"><strong>4. Occupation:</strong> The <u>${esc(d.vocabOcc1 || '________')}</u> someone does to earn money or contribute to society.</div>
-                </div>
-
-                <div class="pr-section">
-                    <h2 class="pr-section-title">Part 2: FBLA Research</h2>
-                    <div class="pr-item">
-                        <span class="pr-label">1. What does FBLA stand for?</span>
-                        <div class="pr-answer"><strong>F</strong>uture: ${esc(d.acronymF || '—')} &nbsp;|&nbsp; <strong>B</strong>usiness: ${esc(d.acronymB || '—')} &nbsp;|&nbsp; <strong>L</strong>eaders: ${esc(d.acronymL || '—')} &nbsp;|&nbsp; <strong>A</strong>merica: ${esc(d.acronymA || '—')}</div>
-                    </div>
-                    <div class="pr-item">
-                        <span class="pr-label">2. History (Year founded, founder, and location):</span>
-                        <div class="pr-answer">${esc(d.fblaHistory || '(No response entered)')}</div>
-                    </div>
-                    <div class="pr-item">
-                        <span class="pr-label">3. Mission / Purpose:</span>
-                        <div class="pr-answer">${esc(d.fblaMission || '(No response entered)')}</div>
-                    </div>
-                    <div class="pr-item">
-                        <span class="pr-label">4. Official Dress Code:</span>
-                        <table class="pr-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 50%;">Allowed / Required Attire (3)</th>
-                                    <th style="width: 50%;">Not Allowed Attire (2)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        1. ${esc(d.dressAllowed1 || '—')}<br>
-                                        2. ${esc(d.dressAllowed2 || '—')}<br>
-                                        3. ${esc(d.dressAllowed3 || '—')}
-                                    </td>
-                                    <td>
-                                        1. ${esc(d.dressNotAllowed1 || '—')}<br>
-                                        2. ${esc(d.dressNotAllowed2 || '—')}
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="pr-section">
-                    <div class="pr-item">
-                        <span class="pr-label">5. FBLA Creed &amp; Code of Ethics (3 Bullet Points):</span>
-                        <table class="pr-table">
-                            <thead>
-                                <tr>
-                                    <th style="width: 28px; text-align: center;">#</th>
-                                    <th style="width: 48%;">Creed or Code of Ethics Bullet Point</th>
-                                    <th style="width: 48%;">Why It Matters to Me (In Plain English)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td style="text-align: center; font-weight: 700;">1</td>
-                                    <td>${esc(d.creedBullet1 || '—')}</td>
-                                    <td>${esc(d.creedWhy1 || '—')}</td>
-                                </tr>
-                                <tr>
-                                    <td style="text-align: center; font-weight: 700;">2</td>
-                                    <td>${esc(d.creedBullet2 || '—')}</td>
-                                    <td>${esc(d.creedWhy2 || '—')}</td>
-                                </tr>
-                                <tr>
-                                    <td style="text-align: center; font-weight: 700;">3</td>
-                                    <td>${esc(d.creedBullet3 || '—')}</td>
-                                    <td>${esc(d.creedWhy3 || '—')}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="pr-section">
-                    <h2 class="pr-section-title">Part 3: My Business Hero</h2>
-                    <table class="pr-table">
-                        <tbody>
-                            <tr>
-                                <th style="width: 24%;">Business Hero</th>
-                                <td style="width: 26%;">${esc(d.heroName || '—')}</td>
-                                <th style="width: 24%;">Business / Brand</th>
-                                <td style="width: 26%;">${esc(d.heroBusiness || '—')}</td>
-                            </tr>
-                            <tr>
-                                <th>Product or Service</th>
-                                <td colspan="3">${esc(d.heroProduct || '—')}</td>
-                            </tr>
-                            <tr>
-                                <th>Quick Biography</th>
-                                <td colspan="3">${esc(d.heroBio || '—')}</td>
-                            </tr>
-                            <tr>
-                                <th>FBLA Connection</th>
-                                <td colspan="3">${esc(d.heroConnection || '—')}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="pr-section">
-                    <h2 class="pr-section-title">Part 4: Self-Reflection</h2>
-                    <div class="pr-item">
-                        <span class="pr-label">How could joining FBLA help you with your future job or career goals?</span>
-                        <div class="pr-answer">${esc(d.selfReflection || '(No response entered)')}</div>
-                    </div>
-                </div>
-            `;
-
-            window.print();
-            setTimeout(() => {
-                document.title = originalTitle;
-            }, 500);
-        }
-
-        /* =========================================================================
-           6. MODAL CONTROLS
-           ========================================================================= */
-        function openResetModal() {
-            document.getElementById('resetModal').classList.add('open');
-        }
-
-        function closeResetModal() {
-            document.getElementById('resetModal').classList.remove('open');
-        }
-
-        function confirmReset() {
-            localStorage.removeItem(STORAGE_KEY);
-            document.querySelectorAll('[data-field]').forEach(el => {
-                el.value = '';
-            });
-            ensureDefaultDate();
-            closeResetModal();
-            goToStep(1);
-        }
-    </script>
+    // Initialize on load
+    loadData();
+    renderScenario();
+  </script>
 </body>
 </html>
